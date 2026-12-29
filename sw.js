@@ -1,5 +1,5 @@
 // build.cjs が版と画面の一覧を埋める。服の写真や体型、3D モデルは扱わない。
-const SHELL='formroom-shell-de6b413f1b79',shell=["./","manifest.webmanifest","icons/180.png","icons/192.png"]
+const SHELL='formroom-shell-17da8fe741c2',shell=["./","manifest.webmanifest","icons/180.png","icons/192.png"]
 self.addEventListener('install',e=>e.waitUntil(caches.open(SHELL).then(c=>c.addAll(shell.map(u=>new Request(u,{cache:'reload'}))))))
 self.addEventListener('message',e=>{if(e.data==='update')self.skipWaiting()})
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
