@@ -128,6 +128,13 @@ body[data-view40=closet]>:not(#closet40),body[data-view40=look]>:not(#closet40){
 @media(prefers-reduced-motion:reduce){#closet40 *{scroll-behavior:auto}}
 #closet40 .picked40 button{padding:8px 10px}
 #cutter40 .bar40{gap:6px!important}#cutter40 .bar40 button{padding:8px 10px}
+.tabs17 button img{display:block;width:100%;height:58px;object-fit:contain;margin-bottom:4px}
+.tabs17 button{min-width:0;align-self:stretch}
+#fronts41>div{margin:10px 0}#fronts41 strong{display:block;font-size:13px;margin-bottom:4px}#fronts41 .looks20{margin:0}#fronts41 .looks20 button{min-height:44px}
+#closet40 .which41 .dim41 img{opacity:.45}
+.which41 small{display:block;font-size:11px;color:var(--soft)}
+/* タッチ端末では、押した後のボタンが選択中に見えないようにする */
+@media(hover:none){main button:not([aria-pressed=true]):not(.primary):hover{background:#fff;color:#213e51}}
 </style>
 <header><h1>Formroom</h1><small>29　 /　 FITTING ROOM</small><button id="lite27" type="button" aria-pressed="false" title="表示解像度と布の計算量を抑えます">軽量モード OFF</button></header>
 <main><section><nav><label style="margin:0"><input type="checkbox" id="bodyMode">体型を確認</label><small>左右にドラッグで回転</small></nav>
@@ -149,10 +156,9 @@ body[data-view40=closet]>:not(#closet40),body[data-view40=look]>:not(#closet40){
 <p id="draftStatus" role="status"></p>
 <button id="clothExport" disabled>着用形状をGLBで保存</button>
 <details><summary>対応条件と使い方</summary><p>GarmentCode系の pattern.panels / stitches を使用。身頃2枚と、必要に応じて袖2枚。身頃は裾・脇・袖ぐり・肩・襟ぐりの計8区間、袖は袖口・袖下2本・袖山2本の計5区間です。同じ相手につながる連続した辺は1区間にまとめます。各パネルの裾または袖口は水平にしてください。前後は front / back で指定。直線と相対座標の2次・3次ベジェに対応。平面上で上が＋Yの型紙が対象です。3Dの初期配置は体型から再計算します。</p><p>身幅は左右の脇下間、総丈は型紙の最高点から水平な裾まで。身頃の補正は前後共通です。袖は袖山から袖口までの高さと、袖口の平置き幅を指定します。縫い目の長さに差があると生地が伸縮します。体型や寸法の変更後は再度縫製してください。クローゼットの「トップス」に保存すると着用形状を再利用できます。</p><p>人体OBJは現在の寸法から作る衣服設計用の近似体型です。単位はcm、足元が原点、Y上向き・正面＋Z。顔や手足は共通形状。書き出した体型情報の共有先にご注意ください。</p></details></details>
-<details class="ai" open><summary>3D衣服を試着</summary>
-<p>服だけの立体モデルを選択してください。推奨はテクスチャ内蔵の非圧縮GLB。OBJは形状のみ。1着64MBまで。</p>
-<div class="tabs17"><button id="pick17_inner">インナー<small id="name17_inner"></small></button><button id="pick17_top">トップス<small id="name17_top"></small></button><button id="pick17_outer">アウター<small id="name17_outer"></small></button><button id="pick17_bottom">パンツ<small id="name17_bottom"></small></button></div><nav><select id="layer" hidden><option value="inner">インナー</option><option value="outer">アウター</option><option value="top" selected>トップス</option><option value="bottom">ボトムス</option></select><button id="openMesh">選択枠に読み込む</button><button id="detach">外す</button><button id="tee17">中にTシャツを着る</button></nav>
-<input id="meshFile" type=file accept=".glb,.obj" hidden>
+<details class="ai" open><summary>着ている服</summary>
+<div class="tabs17"><button id="pick17_inner">インナー<small id="name17_inner"></small></button><button id="pick17_top">トップス<small id="name17_top"></small></button><button id="pick17_outer">アウター<small id="name17_outer"></small></button><button id="pick17_bottom">パンツ<small id="name17_bottom"></small></button></div><nav><select id="layer" hidden><option value="inner">インナー</option><option value="outer">アウター</option><option value="top" selected>トップス</option><option value="bottom">ボトムス</option></select><button id="openMesh">トップスを選ぶ</button><button id="detach">外す</button><button id="tee17">中にTシャツを着る</button></nav>
+<div id="fronts41"></div>
 <p id="meshNote" role="status"></p><div id="align" hidden><label class="source19">服の元の姿勢<select id="ref19"><option value="a">Aポーズ</option><option value="old">旧版の姿勢</option><option value="current">変換しない</option></select></label><small>腕の開きは真下からの角度です。袖がずれる場合は服を作ったときの姿勢を選んでください。</small><div class="card18" id="piece18">
 <div class="line18"><strong id="title18">この1着</strong><small id="who18"></small></div>
 <details id="editor18"><summary>服の情報・写真・仕立てを編集</summary>
@@ -8352,6 +8358,8 @@ const layers17=['inner','top','outer','bottom']
 const names17={inner:'インナー',top:'トップス',outer:'アウター',bottom:'パンツ'}
 const saveLayer17=(saved,k)=>saved==='look'||(saved==='top'?k!=='bottom':saved===k)
 let revision17=0
+// closet.js が差し替える。pick37 はクローゼットから選ぶ画面、worn37 は着ている服の表示。
+let pick37=null,worn37=()=>{}
 function surfaces17(items){
  const surfaces=parts.slice()
  // Apply all object transforms except the camera-relative display rotation.
@@ -8382,8 +8390,9 @@ function sizeUI17(){
  let btn=$('#pick17_'+k)
  btn.setAttribute('aria-pressed',String(layer.value===k))
  btn.title=slots3[k]?.source.name||'未登録'
- const label=$('#name17_'+k);label.textContent=slots3[k]?.source.name||'＋ 追加'
+ const label=$('#name17_'+k);label.textContent=slots3[k]?.record18?.item||slots3[k]?.source.name||'＋ 選ぶ'
  }
+ worn37()
  if(!m)return
  $('#leg26').hidden=!m.kando26
  $('#thigh26').value=m.fit.thigh26||0;$('#out26').value=(m.fit.thigh26||0)+' cm'
@@ -8402,7 +8411,7 @@ function choose17(k){$('#limit17').textContent=''
  $('#alone').checked=false;$('#bodyMode').checked=false
  syncModel();draw()
 }
-for(let k of layers17)$('#pick17_'+k).onclick=()=>choose17(k)
+for(let k of layers17)$('#pick17_'+k).onclick=()=>{choose17(k);if(!slots3[k])pick37?.(k)}
 function change17(fn){
  const m=slots3[layer.value];if(!m)return
  clearTimeout(fitTimer);$('#bodyMode').checked=false
@@ -8883,15 +8892,13 @@ function unfold20(item){
 }
 function frontControls20(){
  const item=slots3[layer.value]
- if(!$('#front20'))return
+ if(!$('#length31'))return
  $('#length31').hidden=!item?.long31
  $('#raw31').setAttribute('aria-pressed',String(!item?.fit.extend31))
  $('#plus31').setAttribute('aria-pressed',String(!!item?.fit.extend31))
 
 
 
- $('#front20').hidden=!item?.split20
- for(let j=0;j<3;j++)$('#op20_'+j).setAttribute('aria-pressed',String(item?.fit.open20===j))
 }
 
 // Keep the opening above the instep. Distribute excess length over the calf.
@@ -9005,7 +9012,7 @@ async function wear20(which,initial25=false){
  replaceModel('inner',tee);replaceModel('top',shirt)
  choose17(shirt?'top':'inner')
  $('#outfit').value=tee&&shirt?(navy?'紺チェックとストライプ':'モノトーンとストライプ'):meta18(tee||shirt).item
- $('#progress20').textContent=shirt?'前の開き方は下の3段階で切り替えられます。':'インナー枠にTシャツを表示しています。'
+ $('#progress20').textContent=shirt?'前の開き方は「着ている服」で切り替えられます。':'インナー枠にTシャツを表示しています。'
  }catch(e){$('#progress20').textContent='読み込みに失敗しました。'+e.message}
  finally{loading20=false;btns.forEach(b=>b.disabled=false)}
 }
@@ -9403,6 +9410,12 @@ async function dress37(entries,step=()=>{}){
  first37=null;choose17(['top','outer','inner','bottom'].find(k=>made[k]));openTab18(0)
  return true
 }
+// 他の服は着たまま、1着だけ着る・替える。
+async function add37(entry){
+ const ticket=++serial,m=await piece37(entry)
+ if(ticket!==serial){disposeModel(m);return false}
+ first37=null;replaceModel(entry.target,m);choose17(entry.target);return true
+}
 // クローゼットの服に紐づける 3D モデルを保存する。試着中の服には触れない。
 async function import37(slot,source,record){
  const m=await parseGarment(slot,source)
@@ -9471,7 +9484,7 @@ function bind18(){
 function syncModel(){
  frontControls20()
  show18()
- let m=slots3[layer.value];$('#align').hidden=!m;$('#detach').disabled=!m;$('#openMesh').textContent=names17[layer.value]+(m?'を変更':'を読み込む')
+ let m=slots3[layer.value];$('#align').hidden=!m;$('#detach').disabled=!m;$('#openMesh').textContent=names17[layer.value]+(m?'を変更':'を選ぶ')
  note3.textContent=m?m.source.name+' ／ '+Math.round(m.triangles).toLocaleString()+' 三角形'+(!renderer?' ／ CPU簡易表示':'')+(m.fit.autoFit&&m.split20&&slots3.inner&&m.fit.open20?m.fit.open20===2?' ／ 胸から裾に向けて自然に垂らします。すき間は接触時の目安です。':' ／ 前身頃をインナーに合わせます。肩や脇には余裕を持たせます。':''):''
  if(m)$('#ref19').value=m.source.pose19;if(!m)$('#alone').checked=false;sizeUI17()
  if(m)for(let [,id] of knobs){let el=$('#ext_'+id);el.value=m.fit[id];el.nextElementSibling.value=el.value}
@@ -9481,19 +9494,7 @@ function fitChange(id){
  m.fit[id]=+$('#ext_'+id).value;syncModel();draw()
 }
 layer.onchange=()=>{syncModel();draw()}
-$('#openMesh').onclick=()=>$('#meshFile').click()
-$('#meshFile').onchange=async e=>{
- const file=e.target.files[0],slot=layer.value;if(!file)return
- e.target.value='';note3.textContent='モデルを読み込み中…'
- const done=busy37('3Dモデルを読み込み中')
- try{
- await settled37()
- if(file.size>64*1024**2)throw Error('64MB以内のモデルを選んでください。')
- const m=await parseGarment(slot,{fresh19:true,name:file.name,format:file.name.split('.').pop().toLowerCase(),encoded:base64file(new Uint8Array(await file.arrayBuffer()))})
- replaceModel(slot,m);layer.value=slot;$('#slot').value=slot==='bottom'?'bottom':'top';$('#outfit').value=file.name.replace(/\.[^.]*$/,'')
- $('#bodyMode').checked=false;syncModel();draw()
- }catch(err){note3.textContent='読み込み失敗　'+err.message}finally{await settled37();done()}
-}
+$('#openMesh').onclick=()=>pick37?.(layer.value)
 $('#detach').onclick=()=>{replaceModel(layer.value,null);syncModel();draw()}
 for(let [id,key,step] of [['flipY','yaw',180],['flipX','pitch',90],['resetFit','',0]])$('#'+id).onclick=()=>{
  let m=slots3[layer.value];if(!m)return
@@ -10128,7 +10129,7 @@ if(typeof window!=='undefined')window.addEventListener('DOMContentLoaded',()=>{
  function activate(i){pages.forEach((p,j)=>{p.hidden=i!==j;tabs.children[j].setAttribute('aria-pressed',i===j)})}
  panel.prepend(tabs);panel.append(...pages)
  const sample=make('div','sample','<span class="fabric"></span><div><strong>ネイビーチェック</strong><small>前面写真から再現 · 背面と寸法は推定</small></div><button id="wearNavy">着せる</button>')
- const pair=make('div','ai duo20','<strong>半袖の重ね着</strong><small>前後の写真から再現・寸法は推定</small><div class="looks20"><button id="tee20">ストライプT</button><button id="shirt20">配色シャツ</button><button id="pair20" class="primary">2着を重ねる</button></div><div style="display:flex;gap:6px;margin:8px 0"><button id="solo30">紺チェック長袖</button><button class="primary" id="pair30">長袖＋Tシャツ</button></div><small id="progress20" role="status"></small><div id="front20" hidden><b>シャツの前</b><div class="looks20"><button id="op20_0">閉じる</button><button id="op20_1">胸元を開く</button><button id="op20_2">全開</button></div><div id="length31" hidden><b>袖丈</b><div class="looks20" style="grid-template-columns:1fr 1fr"><button id="raw31">延長なし</button><button id="plus31">延長あり（旧版）</button></div><small>服全体の倍率と手動の寸法補正はどちらにも反映されます。</small></div></div>')
+ const pair=make('div','ai duo20','<strong>半袖の重ね着</strong><small>前後の写真から再現・寸法は推定</small><div class="looks20"><button id="tee20">ストライプT</button><button id="shirt20">配色シャツ</button><button id="pair20" class="primary">2着を重ねる</button></div><div style="display:flex;gap:6px;margin:8px 0"><button id="solo30">紺チェック長袖</button><button class="primary" id="pair30">長袖＋Tシャツ</button></div><small id="progress20" role="status"></small><div id="length31" hidden><b>袖丈</b><div class="looks20" style="grid-template-columns:1fr 1fr"><button id="raw31">延長なし</button><button id="plus31">延長あり（旧版）</button></div><small>服全体の倍率と手動の寸法補正はどちらにも反映されます。</small></div>')
  pages[0].append(pair,models,sample)
  const pants=make('div','ai pants','<h2>パンツ</h2><button id="slacks25" class="primary">感動パンツ W73 L76を着せる</button><small id="result25" role="status">UNIQLO・股下76cm・太ももは推定</small>')
  pants.append($('#leg'),$('#trousers').parentElement);pages[0].append(pants);$('#slacks25').onclick=wear25
@@ -10315,7 +10316,6 @@ if(typeof window!=='undefined')window.addEventListener('DOMContentLoaded',()=>{
  $('#plus31').onclick=()=>change17(f=>f.extend31=1)
 
 
- for(let j=0;j<3;j++)$('#op20_'+j).onclick=()=>change17(f=>f.open20=j)
  $('#solo30').onclick=()=>wear20('solo30');$('#pair30').onclick=()=>wear20('pair30');$('#tee20').onclick=()=>wear20('tee');$('#shirt20').onclick=()=>wear20('shirt');$('#pair20').onclick=()=>wear20('pair')
  if(!document.querySelector('#closet40'))first37?.()
 })
@@ -10871,7 +10871,7 @@ root.innerHTML=`
  <footer class="tools40"><button type="button" id="jointUndo40">1つ戻す</button><button type="button" id="jointAuto40">自動に戻す</button><div class="seg40" role="group" aria-label="拡大"><button type="button" data-zoom="joint" data-by=".667" aria-label="縮小">−</button><button type="button" data-zoom="joint" data-by="1.5" aria-label="拡大">＋</button></div></footer>
 </dialog>
 <dialog class="small40" id="tagPick40" aria-label="タグ"><h2>タグ</h2><div class="chips40 wrap40" id="tagMany2"></div><button type="button" data-close>閉じる</button></dialog>
-<dialog class="small40 wide41" id="which40" aria-label="服を選ぶ"><h2 id="whichTitle40"></h2><div class="which41" id="whichList40"></div><button type="button" data-close>閉じる</button></dialog>
+<dialog class="small40 wide41" id="which40" aria-label="服を選ぶ"><h2 id="whichTitle40"></h2><div class="which41" id="whichList40"></div><div class="tools40" id="whichMore40"></div><button type="button" data-close>閉じる</button></dialog>
 <dialog class="small40" id="image40" aria-label="画像を保存"><h2>画像を保存</h2><button type="button" class="solid40" data-image="fit">服に合わせて切り取る</button><button type="button" data-image="full">余白も含めた全体</button><button type="button" data-close>閉じる</button></dialog>
 <dialog class="small40" id="backup40" aria-label="バックアップ"><h2>バックアップ</h2><p id="usage40"></p><button type="button" class="solid40" id="export40">書き出す</button><button type="button" id="import40">読み込む</button><button type="button" data-close>閉じる</button></dialog>
 <div id="toast40" role="status" hidden></div><div id="wait40" role="status" hidden><p><i></i><span></span></p></div>
@@ -11019,10 +11019,12 @@ q('#dropMany40').onclick=guard(async()=>{
  for(const k in look.items)if(picking.has(look.items[k]))delete look.items[k]
  await save([],[...picking]);keepLook();await reload();pickMode(false)
 })
-// 服を1着選ばせる
-function choose(title,list,run){
+// 服を1着選ばせる。badge は服ごとの注記、extra は一覧の下のボタン
+function choose(title,list,run,badge=()=>'',extra=[]){
  q('#whichTitle40').textContent=title
- q('#whichList40').replaceChildren(...list.map(g=>{const b=chip('',false,guard(async()=>{q('#which40').close();await run(g)})),im=new Image(),t=document.createElement('span');b.removeAttribute('aria-pressed');im.src=urlOf(g.id,g.thumb);im.alt='';t.textContent=g.name;b.append(im,t);return b}))
+ q('#whichList40').replaceChildren(...list.map(g=>{const b=chip('',false,guard(async()=>{q('#which40').close();await run(g)})),im=new Image(),t=document.createElement('span');b.removeAttribute('aria-pressed');im.src=g.src||urlOf(g.id,g.thumb);im.alt='';t.textContent=g.name;b.append(im,t);if(badge(g)){const n=document.createElement('small');n.textContent=badge(g);b.append(n);b.className='dim41'}return b}))
+ if(!list.length)q('#whichList40').textContent='まだ服がありません'
+ q('#whichMore40').replaceChildren(...extra.map(([t,f])=>{const b=chip(t,false,()=>{q('#which40').close();f()});b.removeAttribute('aria-pressed');return b}))
  q('#which40').showModal()
 }
 q('#pair40').onclick=guard(async()=>{
@@ -11453,7 +11455,7 @@ function refreshModel(){
  if(p){
   const t=document.createElement('span'),a=document.createElement('button'),b=document.createElement('button');t.textContent=p.name
   a.type=b.type='button';a.className='solid40';a.textContent='3Dで着る';b.textContent='つながりを外す'
-  a.onclick=guard(async()=>{const g=await saveDraft();if(g){card.close();await wear3D([g])}})
+  a.onclick=guard(async()=>{const g=await saveDraft();if(g){card.close();await (page==='fit'?wearOne(pieceOf(g)):wear3D([g]))}})
   b.onclick=()=>{draft.modelId=null;refreshModel()};box.append(t,a,b);return
  }
  const sel=q('#pick40'),mine=closet.filter(x=>x.slot==='piece'&&x.target===draft.kind),made=public37?[]:BUILTIN.filter(x=>x[1]===draft.kind)
@@ -11510,6 +11512,36 @@ async function wear3D(list){
  }finally{done()}
  const rest=list.filter(g=>UPPER.concat('bottom').includes(g.kind)&&!pieceOf(g))
  toast(rest.length?'3Dモデルなし：'+rest.map(g=>g.name).join('、'):'3Dで着せました')
+}
+
+// 試着画面の「着ている服」。クローゼットから1着ずつ足す
+async function wearOne(entry){
+ let done=busy('3Dモデルを読み込み中')
+ try{await painted();if(!await add37(entry))return;done();done=busy('体に合わせて計算中');await settled37()}finally{done()}
+}
+pick37=kind=>{
+ const linked=new Set(garments.map(g=>g.modelId).filter(Boolean)),mine=garments.filter(g=>g.kind===kind)
+ // 以前 3D だけで保存した服も選べるようにする
+ const only=closet.filter(p=>p.slot==='piece'&&p.target===kind&&!linked.has(p.id)).map(p=>({id:p.id,name:p.name,src:p.meta?.photo||BLANK,piece:p}))
+ const list=[...mine.filter(pieceOf),...only,...mine.filter(g=>!pieceOf(g))]
+ choose(NAME[kind]+'を選ぶ',list,async g=>{
+  const p=g.piece||pieceOf(g);if(p)return wearOne(p)
+  await openCard(g);q('#model40').scrollIntoView({block:'center'});toast('3Dモデルを読み込むと試着できます')
+ },g=>g.piece||pieceOf(g)?'':'3Dモデルなし',[['写真から服を追加',()=>q('#file40').click()]])
+}
+worn37=()=>{
+ for(const k of [...UPPER,'bottom']){
+  const m=slots3[k],b=document.querySelector('#pick17_'+k),g=m?.id18&&garments.find(x=>x.modelId===m.id18);let im=b.querySelector('img')
+  if(g){document.querySelector('#name17_'+k).textContent=g.name;if(!im){im=new Image();im.alt='';b.prepend(im)}const u=urlOf(g.id,g.thumb);if(im.getAttribute('src')!==u)im.src=u}else im?.remove()
+ }
+ const box=document.querySelector('#fronts41')
+ box.replaceChildren(...['outer','top'].filter(k=>slots3[k]).map(k=>{
+  const m=slots3[k],row=document.createElement('div'),t=document.createElement('strong');t.textContent=NAME[k]+'の前';row.append(t)
+  if(!m.split20){const n=document.createElement('small');n.textContent='このモデルは前を開けられません';row.append(n);return row}
+  const seg=document.createElement('div');seg.className='looks20'
+  ;['閉じる','胸元を開ける','全開'].forEach((x,j)=>seg.append(chip(x,(m.fit.open20||0)===j,()=>{if(slots3[k]!==m)return;m.fit.open20=j;document.querySelector('#bodyMode').checked=false;syncModel();draw()})))
+  row.append(seg);return row
+ }))
 }
 
 // ---- 2D コーデ ----
