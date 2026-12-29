@@ -51,8 +51,8 @@ body[data-view40=closet]>:not(#closet40),body[data-view40=look]>:not(#closet40){
 #closet40 .tabs40 button[aria-current=page]{color:var(--green);font-weight:700}
 .stageBox40{position:relative;background:var(--tile);border-radius:16px;overflow:hidden}
 #stage40{display:block;height:auto;max-height:49vh;width:auto;max-width:100%;margin:auto;aspect-ratio:840/1230;cursor:grab;touch-action:none}
-.tune40{position:absolute;left:8px;right:8px;bottom:8px;display:flex;align-items:center;gap:6px;background:#fffffff2;border-radius:12px;padding:6px 8px}
-.tune40 strong{flex:1;min-width:0;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tune40{flex-wrap:wrap;position:absolute;left:8px;right:8px;bottom:8px;display:flex;align-items:center;gap:6px;background:#fffffff2;border-radius:12px;padding:6px 8px}
+.tune40 strong{flex:1 1 100%;min-width:0;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #closet40 .tune40 button{min-width:44px;padding:6px 8px}
 .tools40{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}
 .seg40{display:flex}
@@ -74,7 +74,23 @@ body[data-view40=closet]>:not(#closet40),body[data-view40=look]>:not(#closet40){
 .sheet40 .bar40{margin:4px 0!important;flex:none}
 .photo40{position:relative;flex:1;min-height:0;display:grid;place-items:center}
 #closet40 .photo40 canvas{width:auto;height:auto;max-width:100%;max-height:100%;touch-action:none;border-radius:6px;cursor:default;background:none}
-#cutter40 .photo40 canvas{position:absolute;inset:0;margin:auto}
+#cutter40 .photo40,#joints40 .photo40{overflow:hidden;touch-action:none}
+#cutter40 .photo40 canvas,#joints40 #points40{position:absolute;inset:0;margin:auto}
+#joints40 .photo40{background:var(--tile);border-radius:14px}
+#joints40 footer{flex:none;justify-content:center}
+#closet40 #loupe40{position:absolute;left:10px;top:10px;width:140px;height:140px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 12px #17293a55;pointer-events:none}
+#closet40 #loupe40.right40{left:auto;right:10px}
+.wrap40{flex-wrap:wrap;margin:6px 0 0}
+.field40{font-size:13px;color:var(--soft);margin:12px 0}
+.picked40{position:fixed;z-index:19;left:50%;transform:translateX(-50%);bottom:calc(78px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 8px 8px 16px;box-shadow:0 4px 16px #17293a33}
+#closet40 .grid40 button[aria-pressed=true] img{outline:3px solid var(--green);outline-offset:-3px}
+#closet40 .grid40 button[aria-pressed]{background:none}
+#wait40{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:#f7f7f4b8}
+#wait40 p{display:flex;align-items:center;gap:12px;margin:0;background:var(--ink);color:#fff;border-radius:14px;padding:16px 22px;font-size:15px}
+#wait40 i{width:20px;height:20px;border-radius:50%;border:3px solid #ffffff55;border-top-color:#fff;box-sizing:border-box;animation:turn40 .9s linear infinite;will-change:transform}
+#wait40.quiet40{animation:show40 .01s .18s both;will-change:opacity}
+@keyframes turn40{to{transform:rotate(1turn)}}
+@keyframes show40{from{opacity:0}to{opacity:1}}
 #busy40{position:absolute;bottom:12px;background:#17293ae0;color:#fff;border-radius:20px;padding:8px 16px;font-size:13px}
 #cutter40 footer{flex:none;justify-content:center}
 .card40{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}
@@ -133,7 +149,7 @@ body[data-view40=closet]>:not(#closet40),body[data-view40=look]>:not(#closet40){
 <details id="editor18"><summary>服の情報・写真・仕立てを編集</summary>
 <label>服の名前<input id="item18" maxlength="60" placeholder="例　チェックシャツ"></label>
 <div class="grid18"><label>ブランド<input id="brand18" maxlength="48"></label><label>サイズ表記<input id="tag18" maxlength="24" placeholder="M / 38 など"></label></div>
-<div class="photo18"><img hidden alt="服の写真" id="thumb18"><button id="choose18">写真を追加・変更</button><button id="clear18">写真を外す</button><input type="file" hidden id="file18" accept="image/jpeg,image/png,image/webp"></div>
+<div class="photo18"><img hidden alt="服の写真" id="thumb18"><button id="choose18">写真を追加・変更</button><button id="clear18">写真を外す</button><input type="file" hidden id="file18" accept="image/*,.heic,.heif,.hif"></div>
 <h3>実物の平置き寸法 <small>cm・記録用</small></h3>
 <div class="grid18" id="measure18"></div>
 <small>分からない欄は空白で保存できます。実寸を入力してもモデルの形は変わりません。</small>
@@ -189,7 +205,7 @@ body[data-view40=closet]>:not(#closet40),body[data-view40=look]>:not(#closet40){
 <nav><button id="regular">標準丈</button><button id="loose">ゆったり</button><button id="compact">短め</button></nav><p><small>服の寸法は平置きで入力します。</small></p><div id="controls"></div><h2>仕立て　<small>平置き寸法</small></h2><nav><button id="light">薄手</button><button id="jersey">標準</button><button id="heavy">厚手</button></nav><div id="tailor"></div><small>袖口と裾は平置きの幅、襟は開口部の幅。目付は1㎡あたりの生地の重さ。柔らかさと伸びやすさは相対値です。プリセットは目安です。</small><label>生地の色<input type=color value="#faf9f4" id="tone"></label>
 <label>パンツの色<input id="trousers" type=color value="#343a47"></label><b id="fit"></b><div id="report"></div><small>同じ身幅が裾まで続く直線裁ちを想定。各部の差は服の周長（身幅 × 2）から体の周長を引いた値です。マイナスの部分は表示上、服を広げています。伸縮や着心地は判定できません。</small><hr><details><summary>GPT 連携・JSON 入出力</summary>
 <p>平置き写真と下の依頼文をGPTに渡し、回答を欄に貼り付けてください。アプリから写真を送信することはありません。</p>
-<textarea id="data"></textarea><nav><button id="promptBtn">依頼文を表示</button><button id="output">現在値</button><button id="apply">取り込む</button></nav><p id="msg"></p></details></article></main><details><summary>モデルとライセンス</summary>MakeHuman hm08 · CC0 · 体型と衣服は近似です。<pre style="white-space:pre-wrap">The MIT License
+<textarea id="data"></textarea><nav><button id="promptBtn">依頼文を表示</button><button id="output">現在値</button><button id="apply">取り込む</button></nav><p id="msg"></p></details></article></main><details><summary>モデルとライセンス</summary>HEIF の読み込みに libheif（LGPL-3.0、heic.js・heic-LICENSE.txt、https://github.com/catdad-experiments/libheif-js 1.23.7）を使用。<br>MakeHuman hm08 · CC0 · 体型と衣服は近似です。<pre style="white-space:pre-wrap">The MIT License
 
 Copyright © 2010-2023 three.js authors
 
@@ -9365,11 +9381,13 @@ async function piece37(entry){
  Object.assign(m.fit,fitFor18(m,user18))
  return m
 }
+// 重い処理の間の表示。closet.js が画面付きの実装に差し替える。
+let busy37=()=>()=>{},settled37=()=>Promise.resolve(),photo37=null
 // 選んだ服だけを着た状態にする。読み込みが揃うまで今の試着は変えない。
-async function dress37(entries){
+async function dress37(entries,step=()=>{}){
  const ticket=++serial,made={}
  try{
- for(const e of entries)made[e.target]=await piece37(e)
+ for(const [i,e] of entries.entries()){await step(i,entries.length);made[e.target]=await piece37(e)}
  }catch(e){Object.values(made).forEach(disposeModel);throw e}
  if(ticket!==serial){Object.values(made).forEach(disposeModel);return false}
  for(const k of layers17)replaceModel(k,made[k]||null)
@@ -9382,14 +9400,15 @@ async function import37(slot,source,record){
  try{m.record18={brand:'',tag:'',memo:'',photo:'',flat:{},...record};return await persist18(m,slot,false)}finally{disposeModel(m)}
 }
 async function load18(entry){
- const ticket=++serial
+ const ticket=++serial,done=busy37('3Dモデルを読み込み中')
  try{
+ await settled37()
  const k=entry.target,m=await piece37(entry)
  if(ticket!==serial){disposeModel(m);return}
  replaceModel(k,m);choose17(k);openTab18(0)
  $('#editor18').open=true;$('#piece18').scrollIntoView?.({block:'nearest'})
  notice18('保存した服を読み込みました。')
- }catch(e){info.textContent='服を読み込めませんでした。'+e.message}
+ }catch(e){info.textContent='服を読み込めませんでした。'+e.message}finally{await settled37();done()}
 }
 function row18(item){
  const row=document.createElement('div'),btn=document.createElement('button'),del=document.createElement('button'),dot=document.createElement('span')
@@ -9421,10 +9440,11 @@ function bind18(){
  let file=e.target.files[0],m=current18;e.target.value=''
  if(!m||!file)return
  try{
+ if(photo37)file=await photo37(file)
  if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>12582912)throw Error()
  const url=await new Promise((ok,no)=>{let reader=new FileReader();reader.onload=()=>ok(reader.result);reader.onerror=no;reader.readAsDataURL(file)})
  meta18(m).photo=url;if(m===current18){photo18(url);notice18('写真を追加しました。保存すると次回も使えます。')}
- }catch{notice18('写真は12MB以内のJPEG・PNG・WebPを選んでください。')}
+ }catch{notice18('この写真は開けませんでした。')}
  }
  $('#align').addEventListener('change',e=>{if(current18&&!$('#piece18').contains(e.target)&&e.target.id!=='alone')notice18('設定を変更しました。保存すると次回も使えます。')})
  $('#piece18').addEventListener('input',e=>{
@@ -9456,12 +9476,14 @@ $('#openMesh').onclick=()=>$('#meshFile').click()
 $('#meshFile').onchange=async e=>{
  const file=e.target.files[0],slot=layer.value;if(!file)return
  e.target.value='';note3.textContent='モデルを読み込み中…'
+ const done=busy37('3Dモデルを読み込み中')
  try{
+ await settled37()
  if(file.size>64*1024**2)throw Error('64MB以内のモデルを選んでください。')
  const m=await parseGarment(slot,{fresh19:true,name:file.name,format:file.name.split('.').pop().toLowerCase(),encoded:base64file(new Uint8Array(await file.arrayBuffer()))})
  replaceModel(slot,m);layer.value=slot;$('#slot').value=slot==='bottom'?'bottom':'top';$('#outfit').value=file.name.replace(/\.[^.]*$/,'')
  $('#bodyMode').checked=false;syncModel();draw()
- }catch(err){note3.textContent='読み込み失敗　'+err.message}
+ }catch(err){note3.textContent='読み込み失敗　'+err.message}finally{await settled37();done()}
 }
 $('#detach').onclick=()=>{replaceModel(layer.value,null);syncModel();draw()}
 for(let [id,key,step] of [['flipY','yaw',180],['flipX','pitch',90],['resetFit','',0]])$('#'+id).onclick=()=>{
@@ -10249,13 +10271,23 @@ if(typeof window!=='undefined')window.addEventListener('DOMContentLoaded',()=>{
  $('#ease').onclick=()=>adjust('gap',3,0,25)
  let download=make('button','snapshot','画像を保存')
  $('section>canvas').nextElementSibling.append(download)
- download.onclick=()=>{try{if(lite27)screen27(false);draw();const out=make('canvas','');out.width=900;out.height=1200;const g=out.getContext('2d');g.fillStyle='#eeefed';g.fillRect(0,0,900,1200);g.drawImage(c,0,0);const a=make('a','');a.download='Formroom-look.png';a.href=out.toDataURL();a.click()}finally{if(lite27){screen27(true);draw()}}}
+ download.onclick=()=>{try{if(lite27)screen27(false);drawNow37();const out=make('canvas','');out.width=900;out.height=1200;const g=out.getContext('2d');g.fillStyle='#eeefed';g.fillRect(0,0,900,1200);g.drawImage(c,0,0);const a=make('a','');a.download='Formroom-look.png';a.href=out.toDataURL();a.click()}finally{if(lite27){screen27(true);draw()}}}
  const show=make('span','badge')
  $('header').append(show)
  function summary14(){show.textContent=$('#height').value+' cm　/　'+$('#kg14').value+' kg';presets.hidden=$('#autoPanel').hidden||!active17()}
  for(let id of ['size','wide','deep'])$('#ext_'+id).step='.01'
  const before=draw
- draw=function(){before();summary14()}
+ // 計算で画面が固まる前に「計算中」を描かせる。続けて呼ばれた分は1回にまとめる。
+ const drawNow37=()=>{before();summary14()};let waiting37=null
+ draw=function(){
+ if(waiting37)return
+ const done=busy37('3Dを計算中',true)
+ waiting37=new Promise(ok=>{
+ const run=()=>{waiting37=null;try{drawNow37()}finally{setTimeout(done,60);ok()}}
+ if(document.hidden)setTimeout(run,0);else requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(run,0)))
+ })
+ }
+ settled37=async()=>{while(waiting37)await waiting37;await new Promise(ok=>document.hidden?setTimeout(ok,0):requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(ok,0))))}
  $('#kg14').oninput=summary14
  activate(0);syncModel();summary14()
  const wear=$('#wearNavy')
@@ -10283,7 +10315,7 @@ if(typeof window!=='undefined')window.addEventListener('DOMContentLoaded',()=>{
 <script id="photo40">// 写真の切り抜きと、平置きトップスの腕を下ろす 2D 変形。画面や保存には依存しない。
 // cutGarment は文字列化して Worker でも動かすため、外側の変数を参照しないこと。
 function cutGarment({rgba,w,h,box,marks}){
- const {max,min,exp,log,sqrt,round}=Math,n=w*h,K=5
+ const {max,min,exp,log,sqrt,round}=Math,n=w*h,K=8
  // L*a*b* に近い空間で色を比べる。絨毯の毛羽で境界が荒れないよう軽くぼかす。
  const lab=new Float32Array(n*3),raw=new Float32Array(n*3)
  const lin=Float32Array.from({length:256},(_,i)=>((i/255+.055)/1.055)**2.4),f=t=>t>.008856?Math.cbrt(t):7.787*t+.1379
@@ -10335,7 +10367,7 @@ function cutGarment({rgba,w,h,box,marks}){
  beta=bn/(2*beta+1e-6)
  const base=new Float32Array(n*8)
  for(let p=0;p<n;p++)if(inside[p])for(let d=0;d<8;d++){
-  const q=p+offs[d];if(inside[q])base[p*8+d]=(d<4?1:.707)*(1.5+26*exp(-beta*diff(p,q)))
+  const q=p+offs[d];if(inside[q])base[p*8+d]=(d<4?1:.707)*(3+40*exp(-beta*diff(p,q)))
  }
  // Boykov–Kolmogorov の最小カット。正の terminal が服、負が背景。
  function minCut(cap,tr){
@@ -10592,6 +10624,7 @@ function lowerArms(cut,arms,angle){
  const W=cut.width,H=cut.height,{w,h,mask}=alphaMask(cut)
  const src=cut.getContext('2d',{willReadFrequently:true}).getImageData(0,0,W,H)
  const torso=canvasOf(W,H),ti=new ImageData(new Uint8ClampedArray(src.data),W,H),pieces=[]
+ let long=false
  for(const [key,dir] of [['left',-1],['right',1]]){
   const arm=arms?.[key];if(!arm)continue
   const part=splitArm(mask,w,h,arm,dir);if(!part)continue
@@ -10609,6 +10642,7 @@ function lowerArms(cut,arms,angle){
   }
   const c=canvasOf(W,H);c.getContext('2d').putImageData(im,0,0)
   // 半袖は長袖ほど下げない
+  if(part.reach>=1.25)long=true
   const goal=part.reach<1.25?angle*.86:angle
   pieces.push({c,S,turn:Math.max(-25,Math.min(80,goal-part.angle))*Math.PI/180*-dir*-1})
  }
@@ -10625,13 +10659,13 @@ function lowerArms(cut,arms,angle){
  const box=opaqueBox(big),out=canvasOf(box.w,box.h);out.getContext('2d').drawImage(big,-box.x,-box.y)
  big.width=big.height=1
  const half=Math.max(...['left','right'].map(k=>arms?.[k]?Math.abs(arms[k].pit[0]-arms.center):0))||.5
- return {canvas:out,center:(pad+(arms?.center??.5)*W-box.x)/box.w,half:half*W/box.w}
+ return {canvas:out,center:(pad+(arms?.center??.5)*W-box.x)/box.w,half:half*W/box.w,long}
 }
 
 // 内側の服を、外側の服から見える範囲だけにする。袖が外側より長いときは袖を残す。
-function hideUnder(pic,spot,cover,at,coverHalf,coverCenter){
+function hideUnder(pic,spot,cover,at,coverHalf,coverCenter,showArms){
  const [x,y,w,h]=spot,[X,Y,W,H]=at
- if(w>W*1.03)return pic
+ if(showArms)return pic
  const m=canvasOf(pic.width,pic.height),g=m.getContext('2d'),s=pic.width/w,mid=X+W*coverCenter
  g.drawImage(cover,(X-x)*s,(Y-y)*s,W*s,H*s)
  // 裾より下は身頃の幅だけ見せる
@@ -10671,6 +10705,62 @@ function openFront(source,center,amount){
  return out
 }
 
+// 服の外に写った A4 用紙を探す。見つかれば、写真の 2 点間（0〜1 の比率）を cm で返す関数になる。
+function findA4({rgba,w,h},mask,mw,mh){
+ const n=w*h,free=new Uint8Array(n)
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+  const i=Math.min(mw-1,Math.floor(x*mw/w)),j=Math.min(mh-1,Math.floor(y*mh/h));let near=0
+  for(const [a,b] of [[0,0],[2,0],[-2,0],[0,2],[0,-2]]){const u=i+a,v=j+b;if(u>=0&&v>=0&&u<mw&&v<mh&&mask[v*mw+u])near=1}
+  free[y*w+x]=near?0:1
+ }
+ let best=null
+ for(const level of [250,243,236,228,220,210,200,188,176,164]){
+  const id=new Uint8Array(n)
+  const on=p=>{const r=rgba[p*4],g=rgba[p*4+1],b=rgba[p*4+2],m=Math.min(r,g,b);return free[p]&&m>=level&&Math.max(r,g,b)-m<48}
+  for(let s=0;s<n;s++){
+   if(id[s]||!on(s))continue
+   const q=[s],left=new Map(),right=new Map();id[s]=1
+   for(let i=0;i<q.length;i++){
+    const p=q[i],x=p%w,y=(p-x)/w
+    if(!(left.get(y)<=x))left.set(y,x)
+    if(!(right.get(y)>=x))right.set(y,x)
+    if(x&&!id[p-1]&&on(p-1)){id[p-1]=1;q.push(p-1)}
+    if(x<w-1&&!id[p+1]&&on(p+1)){id[p+1]=1;q.push(p+1)}
+    if(y&&!id[p-w]&&on(p-w)){id[p-w]=1;q.push(p-w)}
+    if(y<h-1&&!id[p+w]&&on(p+w)){id[p+w]=1;q.push(p+w)}
+   }
+   if(q.length<n*.004||q.length>n*.25)continue
+   // 凸包を作り、面積の変化が小さい頂点から省いて四角形にする
+   const pts=[];for(const [y,x] of left)pts.push([x,y],[x,y+1]);for(const [y,x] of right)pts.push([x+1,y],[x+1,y+1])
+   pts.sort((a,b)=>a[0]-b[0]||a[1]-b[1])
+   const cross=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]),half=list=>{const r=[];for(const p of list){while(r.length>1&&cross(r.at(-2),r.at(-1),p)<=0)r.pop();r.push(p)}r.pop();return r}
+   const hull=[...half(pts),...half(pts.slice().reverse())]
+   while(hull.length>4){let k=0,least=1e9;hull.forEach((p,i)=>{const a=Math.abs(cross(hull.at(i-1),p,hull[(i+1)%hull.length]));if(a<least){least=a;k=i}});hull.splice(k,1)}
+   if(hull.length<4)continue
+   let area=0;const side=hull.map((p,i)=>{const r=hull[(i+1)%4];area+=(p[0]*r[1]-r[0]*p[1])/2;return Math.hypot(p[0]-r[0],p[1]-r[1])})
+   area=Math.abs(area)
+   const fill=q.length/area,a=(side[0]+side[2])/2,b=(side[1]+side[3])/2,ratio=Math.max(a,b)/Math.min(a,b)
+   const skew=Math.max(side[0]/side[2],side[2]/side[0],side[1]/side[3],side[3]/side[1])
+   if(fill<.93||fill>1.12||skew>1.22||ratio<1.27||ratio>1.57)continue
+   // 床のタイルなど、隣も同じ明るさの四角は紙とみなさない
+   const cx=hull.reduce((s,p)=>s+p[0],0)/4,cy=hull.reduce((s,p)=>s+p[1],0)/4,tone=(x,y)=>{const p=Math.max(0,Math.min(h-1,Math.round(y)))*w+Math.max(0,Math.min(w-1,Math.round(x)));return Math.min(rgba[p*4],rgba[p*4+1],rgba[p*4+2])}
+   const plain=hull.some((p,i)=>{
+    const r=hull[(i+1)%4];let d=0,c=0
+    for(let k=2;k<9;k++){const x=p[0]+(r[0]-p[0])*k/10,y=p[1]+(r[1]-p[1])*k/10,l=Math.hypot(x-cx,y-cy);for(let j=5;j<11;j+=2){d+=tone(x+(cx-x)/l*j,y+(cy-y)/l*j)-tone(x-(cx-x)/l*j,y-(cy-y)/l*j);c++}}
+    return d/c<14
+   })
+   if(plain)continue
+   const score=Math.min(1,fill)-Math.abs(ratio-1.414)*.6-(skew-1)*.4
+   if(!best||score>best.score)best={score,quad:hull,a,b}
+  }
+ }
+ if(!best)return null
+ // 真上からの写真では、遠近を外挿するより紙の辺の平均で縮尺を出すほうが安定する。+1 は縁のにじみ分。
+ const scale=(best.a+best.b+2)/(29.7+21)
+ const measure=(p,q)=>Math.hypot((p[0]-q[0])*w,(p[1]-q[1])*h)/scale
+ measure.quad=best.quad.map(([x,y])=>[x/w,y/h]);return measure
+}
+
 // 写真クローゼットと 2D コーデ。3D 側は app.js の dress37 / import37 / asset37 / closet だけを使う。
 ;(()=>{
 const KINDS=[['outer','アウター'],['top','トップス'],['inner','インナー'],['bottom','パンツ'],['shoes','靴'],['item','小物']]
@@ -10682,9 +10772,11 @@ const ICON={closet:icon('M12 8V6.6a2 2 0 1 1 2-2M12 8 3 15.4c-1 .9-.4 2.6 1 2.6h
 const root=document.createElement('div');root.id='closet40'
 root.innerHTML=`
 <div class="view40" data-page="closet">
- <header class="bar40"><h1>クローゼット</h1><button type="button" class="icon40" id="menu40" aria-label="バックアップ">${ICON.more}</button><button type="button" class="solid40 desk40" data-do="add">服を追加</button></header>
+ <header class="bar40"><h1>クローゼット</h1><button type="button" id="pickMode40" aria-pressed="false">選択</button><button type="button" class="icon40" id="menu40" aria-label="バックアップ">${ICON.more}</button><button type="button" class="solid40 desk40" data-do="add">服を追加</button></header>
  <div class="chips40" id="chips40" role="group" aria-label="絞り込み"></div>
+ <div class="chips40" data-tagbar role="group" aria-label="タグで絞り込み"></div>
  <div class="grid40" id="grid40"></div>
+ <div class="picked40" id="picked40" hidden><span id="pickedCount40"></span><button type="button" class="solid40" id="tagMany40">タグ</button><button type="button" id="dropMany40">削除</button></div>
  <div class="empty40" id="empty40" hidden><p>まだ服がありません</p><button type="button" class="solid40" data-do="add">服を撮る・選ぶ</button></div>
  <button type="button" class="fab40" data-do="add" aria-label="服を追加">${ICON.plus}</button>
 </div>
@@ -10693,11 +10785,12 @@ root.innerHTML=`
  <div class="look40">
   <div class="stageBox40">
    <canvas id="stage40" width="840" height="1230" aria-label="コーデの見た目"></canvas>
-   <div class="tune40" id="tune40" hidden><strong id="tuneName40"></strong><button type="button" data-tune="-1" aria-label="小さく">−</button><button type="button" data-tune="1" aria-label="大きく">＋</button><button type="button" data-tune="0">戻す</button><button type="button" data-tune="off">外す</button></div>
+   <div class="tune40" id="tune40" hidden><strong id="tuneName40"></strong><button type="button" data-tune="-1" aria-label="小さく">−</button><button type="button" data-tune="1" aria-label="大きく">＋</button><button type="button" data-tune="0">戻す</button><button type="button" data-tune="off">外す</button><button type="button" class="solid40" id="keepSize40">服に保存</button></div>
   </div>
   <div class="side40">
    <div class="tools40"><div class="seg40" role="group" aria-label="見せ方"><button type="button" data-mode="wear">重ねる</button><button type="button" data-mode="flat">並べる</button></div>
     <button type="button" data-flag="openOuter">アウターを開ける</button><button type="button" data-flag="openTop">トップスを開ける</button><button type="button" data-flag="tuck">裾を入れる</button></div>
+   <div class="chips40" data-tagbar role="group" aria-label="タグで絞り込み"></div>
    <div id="shelf40"></div>
    <div class="tools40"><button type="button" class="solid40" id="wear3d40">3Dで着る</button><button type="button" id="share40">画像を保存</button></div>
    <div id="looks40"></div>
@@ -10706,19 +10799,21 @@ root.innerHTML=`
 </div>
 <nav class="tabs40" aria-label="画面">${[['closet','クローゼット'],['look','コーデ'],['fit','3D試着']].map(([k,t])=>`<button type="button" data-go="${k}">${ICON[k]}<span>${t}</span></button>`).join('')}</nav>
 <dialog class="sheet40" id="cutter40" aria-label="切り抜き">
- <header class="bar40"><button type="button" class="icon40" data-close aria-label="閉じる">${ICON.back}</button><h2>切り抜き</h2><button type="button" class="solid40" id="cutDone40">次へ</button></header>
+ <header class="bar40"><button type="button" class="icon40" id="cutBack40" aria-label="閉じる">${ICON.back}</button><h2 id="cutTitle40">切り抜き</h2><button type="button" id="skip40">とばす</button><button type="button" class="solid40" id="cutDone40">次へ</button></header>
  <div class="photo40"><canvas id="cut40"></canvas><span id="busy40" role="status" hidden>切り抜き中</span></div>
- <footer class="tools40"><div class="seg40" role="group" aria-label="操作"><button type="button" data-tool="box">枠</button><button type="button" data-tool="keep">残す</button><button type="button" data-tool="drop">消す</button></div><button type="button" id="undo40">1つ戻す</button><button type="button" id="turn40">90°回転</button></footer>
+ <footer class="tools40"><div class="seg40" role="group" aria-label="操作"><button type="button" data-tool="box">枠</button><button type="button" data-tool="keep">残す</button><button type="button" data-tool="drop">消す</button></div><button type="button" id="undo40">1つ戻す</button><button type="button" id="first40">最初から</button><div class="seg40" role="group" aria-label="拡大"><button type="button" data-zoom="cut" data-by=".667" aria-label="縮小">−</button><button type="button" data-zoom="cut" data-by="1.5" aria-label="拡大">＋</button></div><button type="button" id="turn40">90°回転</button></footer>
 </dialog>
 <dialog class="sheet40" id="card40" aria-label="服">
- <header class="bar40"><button type="button" class="icon40" data-close aria-label="閉じる">${ICON.back}</button><h2 id="cardTitle40"></h2><button type="button" class="solid40" id="saveCard40">保存</button></header>
+ <header class="bar40"><button type="button" class="icon40" id="cardBack40" aria-label="閉じる">${ICON.back}</button><h2 id="cardTitle40"></h2><button type="button" class="solid40" id="saveCard40">保存</button></header>
  <div class="card40"><div class="photo40 fixed40"><canvas id="shown40"></canvas></div>
  <form class="form40" id="form40">
-  <div id="arms40"><label>腕の角度<input type="range" id="angle40" min="15" max="85"></label><div class="tools40"><button type="button" id="arm40" aria-pressed="true">腕を下ろす</button><button type="button" id="joint40" aria-pressed="false">肩と脇の位置</button></div></div>
+  <div id="arms40"><label>腕の角度<input type="range" id="angle40" min="15" max="85"></label><div class="tools40"><button type="button" id="arm40" aria-pressed="true">腕を下ろす</button><button type="button" id="joint40">肩と脇の位置</button><button type="button" id="reset40">最初に戻す</button></div></div>
   <div class="chips40" id="kind40" role="group" aria-label="種類"></div>
   <label>名前<input id="name40" maxlength="60"></label>
   <div class="two40"><label>ブランド<input id="brand40" maxlength="48"></label><label>サイズ<input id="tag40" maxlength="24"></label></div>
-  <label><span id="cmLabel40">着丈</span> (cm)<input id="cm40" type="number" inputmode="decimal" min="5" max="180" step="0.5"></label>
+  <label><span id="cmLabel40">着丈</span> (cm)<input id="cm40" type="number" inputmode="decimal" min="5" max="180" step="0.1"></label>
+  <div class="tools40" id="paper40" hidden><span id="paperText40"></span><button type="button" id="usePaper40">この長さにする</button></div>
+  <div class="field40">タグ<div class="chips40 wrap40" id="tags40"></div></div>
   <label>メモ<textarea id="memo40" maxlength="500"></textarea></label>
   <div class="tools40"><button type="button" id="recut40">切り抜き直す</button><button type="button" id="back40">裏面の写真を追加</button></div>
   <section id="model40"><h3>3Dモデル</h3><div id="linked40" class="tools40"></div>
@@ -10727,15 +10822,37 @@ root.innerHTML=`
   <button type="button" class="danger40" id="delete40">この服を削除</button>
  </form></div>
 </dialog>
+<dialog class="sheet40" id="joints40" aria-label="肩と脇の位置">
+ <header class="bar40"><button type="button" class="icon40" data-close aria-label="閉じる">${ICON.back}</button><h2>肩と脇の位置</h2><button type="button" class="solid40" id="jointDone40">決定</button></header>
+ <div class="photo40"><canvas id="points40"></canvas><canvas id="loupe40" width="280" height="280" hidden></canvas></div>
+ <footer class="tools40"><button type="button" id="jointUndo40">1つ戻す</button><button type="button" id="jointAuto40">自動に戻す</button><div class="seg40" role="group" aria-label="拡大"><button type="button" data-zoom="joint" data-by=".667" aria-label="縮小">−</button><button type="button" data-zoom="joint" data-by="1.5" aria-label="拡大">＋</button></div></footer>
+</dialog>
+<dialog class="small40" id="tagPick40" aria-label="タグ"><h2>タグ</h2><div class="chips40 wrap40" id="tagMany2"></div><button type="button" data-close>閉じる</button></dialog>
+<dialog class="small40" id="image40" aria-label="画像を保存"><h2>画像を保存</h2><button type="button" class="solid40" data-image="fit">服に合わせて切り取る</button><button type="button" data-image="full">余白も含めた全体</button><button type="button" data-close>閉じる</button></dialog>
 <dialog class="small40" id="backup40" aria-label="バックアップ"><h2>バックアップ</h2><p id="usage40"></p><button type="button" class="solid40" id="export40">書き出す</button><button type="button" id="import40">読み込む</button><button type="button" data-close>閉じる</button></dialog>
-<div id="toast40" role="status" hidden></div>
-<input type="file" id="file40" accept="image/*" hidden><input type="file" id="backFile40" accept="image/*" hidden><input type="file" id="glb40" accept=".glb,.obj,model/gltf-binary" hidden><input type="file" id="restore40" hidden>`
+<div id="toast40" role="status" hidden></div><div id="wait40" role="status" hidden><p><i></i><span></span></p></div>
+<input type="file" id="file40" accept="image/*,.heic,.heif,.hif" multiple hidden><input type="file" id="backFile40" accept="image/*,.heic,.heif,.hif" hidden><input type="file" id="glb40" accept=".glb,.obj,model/gltf-binary" hidden><input type="file" id="restore40" hidden>`
 document.body.append(root)
 const q=s=>root.querySelector(s),all=s=>[...root.querySelectorAll(s)]
 const uid=()=>crypto.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2)
+// dialog は最前面の層に出るため、通知も開いている dialog の中へ移さないと隠れる
+const front=()=>all('dialog[open]').at(-1)||root
+const wait40=q('#wait40'),jobs=[]
+function busy(text,quiet=false){
+ const job={text,quiet};jobs.push(job);showBusy()
+ return ()=>{const i=jobs.indexOf(job);if(i>=0){jobs.splice(i,1);showBusy()}}
+}
+function showBusy(){
+ const j=jobs.find(x=>!x.quiet)||jobs[0];wait40.hidden=!j;if(!j)return
+ wait40.className=j.quiet?'quiet40':'';wait40.querySelector('span').textContent=j.text
+ if(wait40.parentNode!==front())front().append(wait40)
+}
+const painted=()=>new Promise(ok=>document.hidden?setTimeout(ok,0):requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(ok,0))))
+busy37=(text,quiet)=>quiet&&document.body.dataset.view40!=='fit'?()=>{}:busy(text,quiet)
 let toastTimer
+const toastBox=q('#toast40')
 function toast(text,action,run){
- const t=q('#toast40');t.textContent=text;t.hidden=false;clearTimeout(toastTimer)
+ const t=toastBox;front().append(t);t.textContent=text;t.hidden=false;clearTimeout(toastTimer)
  if(action){const b=document.createElement('button');b.type='button';b.textContent=action;b.onclick=()=>{t.hidden=true;run()};t.append(b)}
  else toastTimer=setTimeout(()=>t.hidden=true,4200)
 }
@@ -10773,6 +10890,7 @@ const pieceOf=g=>g?.modelId&&closet.find(p=>p.slot==='piece'&&p.id===g.modelId)
 // ---- 画面の切り替え ----
 let page='closet'
 function go(next){
+ if(picking){picking=null;q('#pickMode40').textContent='選択';q('#pickMode40').setAttribute('aria-pressed','false')}
  page=next;document.body.dataset.view40=next
  for(const v of all('.view40'))v.hidden=v.dataset.page!==next
  for(const b of all('[data-go]'))b.setAttribute('aria-current',b.dataset.go===next?'page':'false')
@@ -10781,21 +10899,50 @@ function go(next){
  window.scrollTo(0,0)
 }
 for(const b of all('[data-go]'))b.onclick=()=>{go(b.dataset.go);if(b.dataset.go==='fit')requestAnimationFrame(()=>first37?.())}
-for(const d of all('dialog'))d.addEventListener('click',e=>{if(e.target.closest('[data-close]')||(e.target===d&&d.className==='small40'))d.close()})
+for(const d of all('dialog')){
+ d.addEventListener('click',e=>{if(e.target.closest('[data-close]')||(e.target===d&&d.className==='small40'))d.close()})
+ d.addEventListener('close',()=>{for(const x of [toastBox,wait40])if(d.contains(x))front().append(x)})
+}
 
 // ---- 一覧 ----
-let filter='all'
+let filter='all',tag='',picking=null
+const tagsOf=()=>[...new Set(garments.flatMap(g=>g.tags||[]))].sort((a,b)=>a.localeCompare(b,'ja'))
+const tagged=g=>!tag||g.tags?.includes(tag)
+function chip(text,on,run){const b=document.createElement('button');b.type='button';b.textContent=text;b.setAttribute('aria-pressed',!!on);b.onclick=run;return b}
+function tagBars(){
+ const list=tagsOf();if(tag&&!list.includes(tag))tag=''
+ for(const bar of all('[data-tagbar]')){bar.hidden=!list.length;bar.replaceChildren(...list.map(t=>chip('#'+t,t===tag,()=>{tag=t===tag?'':t;page==='look'?showLook():listCloset()})))}
+}
+function askTag(){const t=prompt('タグの名前')?.trim().replace(/^[#＃]/,'').slice(0,20);return t||null}
+function pickMode(on){picking=on?new Set():null;q('#pickMode40').textContent=on?'完了':'選択';q('#pickMode40').setAttribute('aria-pressed',!!on);listCloset()}
+q('#pickMode40').onclick=()=>pickMode(!picking)
+q('#tagMany40').onclick=()=>{manyTags();q('#tagPick40').showModal()}
+function manyTags(added=[]){
+ const list=garments.filter(g=>picking?.has(g.id))
+ q('#tagMany2').replaceChildren(...tagsOf().map(t=>{const on=list.every(g=>g.tags?.includes(t));return chip(t,on,guard(()=>setMany(list,t,!on)))}),chip('＋ 新しいタグ',false,guard(async()=>{const t=askTag();if(t)await setMany(list,t,true)})))
+}
+async function setMany(list,t,on){
+ await write('garments',list.map(g=>({...g,tags:on?[...new Set([...(g.tags||[]),t])]:(g.tags||[]).filter(x=>x!==t)})))
+ await reload();listCloset();manyTags()
+}
+q('#dropMany40').onclick=guard(async()=>{
+ if(!confirm(picking.size+'着を削除しますか？'))return
+ for(const k in look.items)if(picking.has(look.items[k]))delete look.items[k]
+ await write('garments',[],[...picking]);keepLook();await reload();pickMode(false)
+})
 function listCloset(){
+ tagBars();q('#pickMode40').hidden=!garments.length;q('#picked40').hidden=!picking?.size;q('#pickedCount40').textContent=(picking?.size||0)+'着'
  const has=KINDS.filter(([k])=>garments.some(g=>g.kind===k))
  if(filter!=='all'&&!has.some(([k])=>k===filter))filter='all'
  q('#chips40').innerHTML=has.length>1?[['all','すべて'],...has].map(([k,t])=>`<button type="button" data-kind="${k}" aria-pressed="${k===filter}">${t}</button>`).join(''):''
  for(const b of q('#chips40').children)b.onclick=()=>{filter=b.dataset.kind;listCloset()}
- q('#empty40').hidden=garments.length>0;q('.fab40').hidden=!garments.length
- q('#grid40').replaceChildren(...garments.filter(g=>filter==='all'||g.kind===filter).map(g=>{
+ q('#empty40').hidden=garments.length>0;q('.fab40').hidden=!garments.length||!!picking
+ q('#grid40').replaceChildren(...garments.filter(g=>(filter==='all'||g.kind===filter)&&tagged(g)).map(g=>{
   const b=document.createElement('button'),im=new Image(),t=document.createElement('span');b.type='button'
   im.src=urlOf(g.id,g.shown);im.alt='';im.loading='lazy';t.textContent=g.name;b.append(im,t)
   if(pieceOf(g)){const m=document.createElement('i');m.textContent='3D';b.append(m)}
-  b.onclick=()=>openCard(g);return b
+  if(picking)b.setAttribute('aria-pressed',picking.has(g.id))
+  b.onclick=()=>{if(!picking){openCard(g);return}if(!picking.delete(g.id))picking.add(g.id);listCloset()};return b
  }))
 }
 
@@ -10803,25 +10950,82 @@ function listCloset(){
 const cutter=q('#cutter40'),cc=q('#cut40'),cg=cc.getContext('2d')
 let work=null
 async function readImage(file){
- const url=URL.createObjectURL(file)
- try{const im=new Image();im.src=url;await im.decode();return im}catch{throw Error('この画像は開けません。JPEGかPNGで選んでください')}finally{setTimeout(()=>URL.revokeObjectURL(url),1000)}
+ const head=new Uint8Array(await file.slice(0,12).arrayBuffer()),brand=String.fromCharCode(...head.slice(4))
+ const heif=/^ftyp(hei|hev|mif1|msf1)/.test(brand)
+ // カメラの .HIF は種類が空のことがある。iPhone は自前で開けるため、まずブラウザに任せる
+ const url=URL.createObjectURL(heif?new Blob([file],{type:'image/heic'}):file)
+ try{const im=new Image();im.src=url;await im.decode();return im}
+ catch{if(heif)return readHeif(file);throw Error('この画像は開けませんでした')}
+ finally{setTimeout(()=>URL.revokeObjectURL(url),1000)}
 }
+async function readHeif(file){
+ const src=new URL('heic.js',location.href).href,code=`importScripts(${JSON.stringify(src)});onmessage=async e=>{try{const L=await libheif(),im=new L.HeifDecoder().decode(new Uint8Array(e.data))[0],width=im.get_width(),height=im.get_height(),data=new Uint8ClampedArray(width*height*4);await new Promise((ok,no)=>im.display({data,width,height},r=>r?ok():no(Error('decode'))));postMessage({data,width,height},[data.buffer])}catch(x){postMessage({error:String(x)})}}`
+ const url=URL.createObjectURL(new Blob([code],{type:'text/javascript'})),worker=new Worker(url)
+ try{
+  const bytes=await file.arrayBuffer(),r=await new Promise((ok,no)=>{worker.onmessage=e=>e.data.error?no(Error(e.data.error)):ok(e.data);worker.onerror=no;worker.postMessage(bytes,[bytes])})
+  const c=canvasOf(r.width,r.height);c.getContext('2d').putImageData(new ImageData(r.data,r.width,r.height),0,0);return c
+ }catch(e){console.warn(e);throw Error('このHEIF画像は開けませんでした')}finally{worker.terminate();URL.revokeObjectURL(url)}
+}
+photo37=async file=>new File([await toBlob(shrink(await readImage(file),1600),'image/jpeg',.88)],'photo.jpg',{type:'image/jpeg'})
+// 2本指で拡大・移動できるようにする。1本指の操作は各画面に任せる
+function zoomable(canvas,cancel,paint){
+ const box=canvas.parentElement,pts=new Map();let v={s:1,x:0,y:0},pinch=null
+ const mid=()=>{const p=[...pts.values()];return {x:(p[0][0]+p[1][0])/2,y:(p[0][1]+p[1][1])/2,d:Math.hypot(p[0][0]-p[1][0],p[0][1]-p[1][1])||1}}
+ const center=()=>{const r=box.getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2]}
+ function set(n){const s=Math.max(1,Math.min(8,n.s)),X=canvas.offsetWidth*(s-1)/2+(s>1?60:0),Y=canvas.offsetHeight*(s-1)/2+(s>1?60:0);v={s,x:Math.max(-X,Math.min(X,n.x)),y:Math.max(-Y,Math.min(Y,n.y))};canvas.style.transform=`translate(${v.x}px,${v.y}px) scale(${v.s})`;paint()}
+ const around=(from,to,px,py,qx=px,qy=py)=>{const [ox,oy]=center();set({s:to,x:qx-ox-(px-ox-from.x)/from.s*to,y:qy-oy-(py-oy-from.y)/from.s*to})}
+ box.addEventListener('pointerdown',e=>{
+  if(e.target!==canvas&&e.target!==box)return
+  pts.set(e.pointerId,[e.clientX,e.clientY])
+  if(pts.size===2){cancel();pinch={...mid(),v:{...v}}}
+  if(pinch)e.stopPropagation()
+ },true)
+ box.addEventListener('pointermove',e=>{
+  if(!pts.has(e.pointerId))return
+  pts.set(e.pointerId,[e.clientX,e.clientY]);if(!pinch)return
+  e.stopPropagation();if(pts.size===2){const m=mid();around(pinch.v,Math.max(1,Math.min(8,pinch.v.s*m.d/pinch.d)),pinch.x,pinch.y,m.x,m.y)}
+ },true)
+ const end=e=>{if(!pts.delete(e.pointerId))return;if(pinch){e.stopPropagation();if(!pts.size)pinch=null}}
+ box.addEventListener('pointerup',end,true);box.addEventListener('pointercancel',end,true)
+ box.addEventListener('wheel',e=>{e.preventDefault();around(v,Math.max(1,Math.min(8,v.s*Math.exp(-e.deltaY*.002))),e.clientX,e.clientY)},{passive:false})
+ return {reset(){pts.clear();pinch=null;set({s:1,x:0,y:0})},by(k){const [x,y]=center();around(v,Math.max(1,Math.min(8,v.s*k)),x,y)},pan(dx,dy){set({s:v.s,x:v.x+dx,y:v.y+dy})},get scale(){return v.s}}
+}
+const zooms={}
+for(const b of all('[data-zoom]'))b.onclick=()=>zooms[b.dataset.zoom].by(+b.dataset.by)
+// まとめて選んだ写真を1枚ずつ処理する
+let queue=[],total=0
+async function next(){
+ while(queue.length){
+  const f=queue.shift(),done=busy('写真を開いています');let photo
+  try{photo=shrink(await readImage(f),1600)}catch(e){done();toast((f.name||'写真')+'：'+e.message);continue}
+  done();await startCut(photo);return true
+ }
+ total=0;return false
+}
+const finishQueue=async()=>{if(!await next())go(page==='fit'?'closet':page)}
+function stopQueue(){if(total>1&&queue.length&&!confirm('残り'+(queue.length+1)+'枚の取り込みをやめますか？'))return false;queue=[];total=0;return true}
+q('#skip40').onclick=guard(async()=>{cutter.close();await finishQueue()})
+q('#cutBack40').onclick=()=>{if(stopQueue()){cutter.close();go(page)}}
+cutter.addEventListener('cancel',e=>{e.preventDefault();q('#cutBack40').click()})
 function shrink(im,limit){
  const w=im.naturalWidth||im.width,h=im.naturalHeight||im.height,s=Math.min(1,limit/Math.max(w,h)),c=canvasOf(w*s,h*s),g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(im,0,0,c.width,c.height);return c
 }
 const toBlob=(c,type,quality)=>new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(Error('画像を作れませんでした')),type,quality))
-async function startCut(photo,garment,box){
- work={photo,garment,box:box||[.06,.06,.94,.94],strokes:[],mask:null,tool:'box',run:0}
+async function startCut(photo,garment,box,strokes=[]){
+ work={photo,garment,box:box||[.06,.06,.94,.94],strokes,past:[],mask:null,tool:'box',run:0}
  const probe=shrink(photo,440);work.w=probe.width;work.h=probe.height
  work.rgba=probe.getContext('2d').getImageData(0,0,work.w,work.h).data
  let clear=0;for(let i=3;i<work.rgba.length;i+=4)if(work.rgba[i]<20)clear++
  // iPhone の「被写体をコピー」など、背景が透明な画像はそのまま使う
  if(clear>work.w*work.h*.04){
-  work.mask=Uint8Array.from({length:work.w*work.h},(_,i)=>work.rgba[i*4+3]>127?1:0);await finishCut();return
+  work.clear=true;work.mask=Uint8Array.from({length:work.w*work.h},(_,i)=>work.rgba[i*4+3]>127?1:0);await finishCut();return
  }
  cc.width=photo.width;cc.height=photo.height
- setTool('box');if(!cutter.open)cutter.showModal()
- paintCut();await runCut()
+ work.first=[...work.box];showCutter();await runCut()
+}
+function showCutter(){
+ q('#cutTitle40').textContent='切り抜き'+(total>1?' '+(total-queue.length)+' / '+total:'');q('#skip40').hidden=total<2
+ setTool('box');if(!cutter.open)cutter.showModal();zooms.cut.reset()
 }
 function setTool(t){work.tool=t;for(const b of all('[data-tool]'))b.setAttribute('aria-pressed',b.dataset.tool===t)}
 for(const b of all('[data-tool]'))b.onclick=()=>{setTool(b.dataset.tool);paintCut()}
@@ -10875,14 +11079,17 @@ function paintCut(){
  }
 }
 const place=(e,c)=>{const r=c.getBoundingClientRect();return [Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),Math.max(0,Math.min(1,(e.clientY-r.top)/r.height))]}
+const remember=()=>work.past.push({box:[...work.box],strokes:[...work.strokes]})
+zooms.cut=zoomable(cc,()=>{if(work?.from){Object.assign(work,work.past.pop());work.from=work.stroke=null}},()=>work&&paintCut())
 cc.onpointerdown=e=>{
- cc.setPointerCapture(e.pointerId);const p=place(e,cc);work.from=p
+ if(work.from)return
+ remember();cc.setPointerCapture(e.pointerId);const p=place(e,cc);work.from=p
  if(work.tool==='box'){
-  const b=work.box,W=cc.clientWidth,H=cc.clientHeight
+  const b=work.box,{width:W,height:H}=cc.getBoundingClientRect()
   const ix=Math.abs(p[0]-b[0])<Math.abs(p[0]-b[2])?0:2,iy=Math.abs(p[1]-b[1])<Math.abs(p[1]-b[3])?1:3
   const nx=Math.abs(p[0]-b[ix])*W<34,ny=Math.abs(p[1]-b[iy])*H<34
   work.grab=nx||ny?[nx?ix:-1,ny?iy:-1]:'move'
- }else work.stroke={keep:work.tool==='keep',r:.016*Math.max(1,460/cc.clientWidth),points:[p]}
+ }else work.stroke={keep:work.tool==='keep',r:.016*Math.max(1,460/cc.clientWidth)/zooms.cut.scale,points:[p]}
 }
 cc.onpointermove=e=>{
  if(!work?.from)return
@@ -10899,12 +11106,22 @@ cc.onpointerup=cc.onpointercancel=()=>{
  if(work.stroke){work.strokes.push(work.stroke);work.stroke=null}
  runCut()
 }
-q('#undo40').onclick=()=>{if(work.strokes.pop())runCut()}
+q('#undo40').onclick=()=>{const p=work.past.pop();if(p){Object.assign(work,p);paintCut();runCut()}}
+q('#first40').onclick=()=>{remember();work.box=[...work.first];work.strokes=[];zooms.cut.reset();runCut()}
 q('#turn40').onclick=guard(async()=>{
  const p=work.photo,c=canvasOf(p.height,p.width),g=c.getContext('2d');g.translate(c.width,0);g.rotate(Math.PI/2);g.drawImage(p,0,0)
  const [a,b,x,y]=work.box;await startCut(c,work.garment,[1-y,a,1-b,x])
 })
 cutter.addEventListener('close',()=>{cutWorker?.terminate();cutWorker=null;q('#busy40').hidden=true})
+// 服と一緒に写した A4 用紙から、切り抜きの縦の長さを測る。ありえない値は使わない
+function paperSize(kind){
+ if(work.clear)return null
+ const p=shrink(work.photo,900),{w,h,mask}=work,measure=findA4({rgba:p.getContext('2d').getImageData(0,0,p.width,p.height).data,w:p.width,h:p.height},mask,w,h)
+ if(!measure)return null
+ let x0=w,x1=0,y0=h,y1=0;for(let i=0;i<mask.length;i++)if(mask[i]){const x=i%w,y=(i-x)/w;x0=Math.min(x0,x);x1=Math.max(x1,x+1);y0=Math.min(y0,y);y1=Math.max(y1,y+1)}
+ const x=(x0+x1)/2/w,cm=Math.round(measure([x,y0/h],[x,y1/h])*10)/10,std=SIZE[kind]
+ return cm>std*.55&&cm<std*(kind==='item'?4:1.5)?cm:null
+}
 async function finishCut(){
  if(!work.mask)return
  const cut=applyMask(work.photo,work.mask,work.w,work.h,1000)
@@ -10913,95 +11130,132 @@ async function finishCut(){
  const flat=document.createElement('canvas');flat.width=work.photo.width;flat.height=work.photo.height
  const g=flat.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,flat.width,flat.height);g.drawImage(work.photo,0,0)
  const kind=old?.kind||(cut.height>cut.width*1.45&&!(arms?.left&&arms?.right)?'bottom':arms?'top':cut.width>cut.height?'shoes':'top')
- draft={...(old||{id:uid(),created:Date.now(),name:'',brand:'',tag:'',memo:'',cm:SIZE[kind],angle:66,lower:true}),kind,photo:await toBlob(flat,'image/jpeg',.88),box:work.box,arms,canvas:cut,dirty:true}
+ const paper=paperSize(kind)
+ draft={...(old||{id:uid(),created:Date.now(),name:'',brand:'',tag:'',memo:'',tags:[],cm:SIZE[kind],angle:66,lower:true}),kind,paper,photo:await toBlob(flat,'image/jpeg',.88),box:work.box,strokes:work.strokes,arms,canvas:cut,dirty:true}
+ if(paper&&+draft.cm===SIZE[kind])draft.cm=paper
  if(cutter.open)cutter.close()
  openDraft(!old||!byId(old.id))
 }
 q('#cutDone40').onclick=guard(finishCut)
 for(const b of all('[data-do="add"]'))b.onclick=()=>q('#file40').click()
-q('#file40').onchange=guard(async e=>{const f=e.target.files[0];e.target.value='';if(f)await startCut(shrink(await readImage(f),1600))})
+q('#file40').onchange=guard(async e=>{queue=[...e.target.files];total=queue.length;e.target.value='';await next()})
 
 // ---- 服の詳細 ----
 const card=q('#card40'),sc=q('#shown40')
-let draft=null,joints=false,posed=null
+let draft=null,posed=null
+const AUTO=new RegExp('^('+KINDS.map(k=>k[1]).join('|')+') (\\d+)$')
+const autoName=(kind,id)=>NAME[kind]+' '+(Math.max(0,...garments.filter(g=>g.id!==id&&g.name.startsWith(NAME[kind]+' ')).map(g=>+(AUTO.exec(g.name)?.[2]||0)))+1)
+// 自動で付いた名前は、種類を変えたら付け直す
+function fixName(){const m=AUTO.exec(q('#name40').value.trim());if(m&&m[1]!==NAME[draft.kind])q('#name40').value=autoName(draft.kind,draft.id);q('#name40').placeholder=autoName(draft.kind,draft.id)}
+function showPaper(){const p=draft.paper;q('#paper40').hidden=!p;if(p){q('#paperText40').textContent='A4用紙から '+p+'cm';q('#usePaper40').hidden=+q('#cm40').value===p}}
+q('#usePaper40').onclick=()=>{q('#cm40').value=draft.paper;showPaper()}
+q('#cm40').oninput=showPaper
+function cardTags(){
+ const mine=draft.tags||=[];q('#tags40').replaceChildren(...[...new Set([...tagsOf(),...mine])].map(t=>chip(t,mine.includes(t),()=>{draft.tags=mine.includes(t)?mine.filter(x=>x!==t):[...mine,t];cardTags()})),chip('＋ 新しいタグ',false,()=>{const t=askTag();if(t&&!mine.includes(t)){mine.push(t);cardTags()}}))
+}
 const openCard=guard(async g=>{draft={...g,canvas:shrink(await readImage(g.cut),2000)};openDraft(false)})
 function openDraft(fresh){
- joints=false;q('#joint40').setAttribute('aria-pressed','false')
- q('#cardTitle40').textContent=fresh?'新しい服':draft.name
+ q('#cardTitle40').textContent=fresh?'新しい服'+(total>1?' '+(total-queue.length)+' / '+total:''):draft.name
  for(const k of ['name','brand','tag','memo','cm'])q('#'+k+'40').value=draft[k]??''
  q('#angle40').value=draft.angle;q('#delete40').hidden=fresh;draft.fresh=fresh
- kinds();refreshModel();pose();if(!card.open)card.showModal();q('.card40').scrollTop=0
+ cardTags();kinds();refreshModel();pose();showPaper();if(!card.open)card.showModal();q('.card40').scrollTop=0
 }
 function kinds(){
  q('#kind40').innerHTML=KINDS.map(([k,t])=>`<button type="button" data-kind="${k}" aria-pressed="${k===draft.kind}">${t}</button>`).join('')
  for(const b of q('#kind40').children)b.onclick=()=>{
   if(+q('#cm40').value===SIZE[draft.kind])q('#cm40').value=SIZE[b.dataset.kind]
   if(draft.modelId&&b.dataset.kind!==draft.kind)draft.modelId=null
-  draft.kind=b.dataset.kind;kinds();refreshModel();pose()
+  draft.kind=b.dataset.kind;kinds();refreshModel();pose();showPaper()
  }
- q('#name40').placeholder=NAME[draft.kind]
+ fixName()
  q('#cmLabel40').textContent=UPPER.includes(draft.kind)?'着丈':draft.kind==='bottom'?'総丈':'縦の長さ'
  q('#model40').hidden=!['shoes','item'].includes(draft.kind)?false:true
 }
 function pose(){
  const upper=UPPER.includes(draft.kind),arms=upper?draft.arms:null
- q('#arms40').hidden=!upper;q('#arm40').setAttribute('aria-pressed',draft.lower);q('#angle40').disabled=!draft.lower||!arms
+ q('#arms40').hidden=!upper;draft.arms||=null;q('#arm40').setAttribute('aria-pressed',draft.lower);q('#angle40').disabled=!draft.lower||!arms
  let mid=.5
  if(arms)mid=arms.center
  else{const m=alphaMask(draft.canvas,200);let s=0,n=0;for(let y=0;y<Math.max(1,m.h*(draft.kind==='bottom'?.12:1));y++)for(let x=0;x<m.w;x++)if(m.mask[y*m.w+x]){s+=x;n++}if(n)mid=s/n/m.w}
  posed=arms&&draft.lower?lowerArms(draft.canvas,arms,draft.angle):{canvas:draft.canvas,center:mid,half:arms?Math.max(...['left','right'].map(k=>arms[k]?Math.abs(arms[k].pit[0]-mid):0)):.5}
  paintCard()
 }
-function paintCard(){
- const c=joints?draft.canvas:posed.canvas;sc.width=c.width;sc.height=c.height
- const g=sc.getContext('2d');g.drawImage(c,0,0)
- if(joints&&draft.arms){
-  const u=sc.width/(sc.getBoundingClientRect().width||sc.width)
-  for(const k of ['left','right']){const a=draft.arms[k];if(!a)continue
-   const [s,p]=[a.shoulder,a.pit].map(([x,y])=>[x*sc.width,y*sc.height])
-   g.strokeStyle='#d8572a';g.lineWidth=2*u;g.beginPath();g.moveTo(...s);g.lineTo(...p);g.stroke()
-   for(const [x,y] of [s,p]){g.fillStyle='#fff';g.beginPath();g.arc(x,y,9*u,0,7);g.fill();g.stroke()}
-  }
- }
-}
+function paintCard(){const c=posed.canvas;sc.width=c.width;sc.height=c.height;sc.getContext('2d').drawImage(c,0,0)}
 q('#arm40').onclick=()=>{draft.lower=!draft.lower;draft.dirty=true;pose()}
 let angleFrame=0
 q('#angle40').oninput=e=>{draft.angle=+e.target.value;draft.dirty=true;cancelAnimationFrame(angleFrame);angleFrame=requestAnimationFrame(pose)}
-q('#joint40').onclick=()=>{
- joints=!joints;q('#joint40').setAttribute('aria-pressed',joints)
- if(joints){draft.arms=structuredClone(draft.arms||{center:.5});draft.arms.left??={shoulder:[.28,.12],pit:[.25,.38]};draft.arms.right??={shoulder:[.72,.12],pit:[.75,.38]};draft.lower=true;draft.dirty=true;paintCard()}else pose()
+const autoArms=()=>{const m=alphaMask(draft.canvas);return findArms(m.mask,m.w,m.h)}
+q('#reset40').onclick=()=>{draft.arms=autoArms();draft.angle=66;draft.lower=true;draft.dirty=true;q('#angle40').value=66;pose()}
+
+// ---- 肩と脇の位置 ----
+const jd=q('#joints40'),jc=q('#points40'),jg=jc.getContext('2d'),loupe=q('#loupe40')
+let points=null,trail=[],held=null
+const complete=a=>{const r=structuredClone(a||{center:.5});r.left??={shoulder:[.28,.12],pit:[.25,.38]};r.right??={shoulder:[.72,.12],pit:[.75,.38]};return r}
+function paintJoints(){
+ if(!points)return
+ const W=jc.width,H=jc.height,u=W/(jc.getBoundingClientRect().width||W)
+ jg.clearRect(0,0,W,H);jg.drawImage(draft.canvas,0,0)
+ for(const k of ['left','right']){
+  const [s,p]=[points[k].shoulder,points[k].pit].map(([x,y])=>[x*W,y*H])
+  jg.strokeStyle='#d8572a';jg.lineWidth=2*u;jg.beginPath();jg.moveTo(...s);jg.lineTo(...p);jg.stroke()
+  for(const [x,y] of [s,p]){jg.strokeStyle='#fff';jg.lineWidth=5*u;jg.beginPath();jg.arc(x,y,10*u,0,7);jg.stroke();jg.strokeStyle='#d8572a';jg.lineWidth=2.5*u;jg.stroke();jg.fillStyle='#d8572a';jg.beginPath();jg.arc(x,y,2*u,0,7);jg.fill()}
+ }
+ loupe.hidden=!held?.point;q('#jointUndo40').disabled=!trail.length
+ if(held?.point){
+  // 指で隠れる位置を、画面の上の隅に大きく映す
+  const g=loupe.getContext('2d'),[x,y]=held.point,r=52*u;loupe.classList.toggle('right40',x<.5)
+  g.fillStyle='#eceeec';g.fillRect(0,0,280,280);g.drawImage(draft.canvas,x*W-r,y*H-r,r*2,r*2,0,0,280,280)
+  g.strokeStyle='#d8572a';g.lineWidth=2;g.beginPath();g.moveTo(140,112);g.lineTo(140,168);g.moveTo(112,140);g.lineTo(168,140);g.stroke()
+ }
 }
-let held=null
-sc.onpointerdown=e=>{
- if(!joints)return
- const p=place(e,sc);let best=46
- for(const k of ['left','right'])for(const j of ['shoulder','pit']){const a=draft.arms[k][j],d=Math.hypot((a[0]-p[0])*sc.clientWidth,(a[1]-p[1])*sc.clientHeight);if(d<best){best=d;held=a}}
- if(held)sc.setPointerCapture(e.pointerId)
+zooms.joint=zoomable(jc,()=>{if(held?.point){points=trail.pop()}held=null},paintJoints)
+q('#joint40').onclick=()=>{points=complete(draft.arms);trail=[];held=null;jc.width=draft.canvas.width;jc.height=draft.canvas.height;jd.showModal();zooms.joint.reset()}
+jc.onpointerdown=e=>{
+ if(held)return
+ const p=place(e,jc),r=jc.getBoundingClientRect();let best=44,hit=null
+ for(const k of ['left','right'])for(const j of ['shoulder','pit']){const a=points[k][j],d=Math.hypot((a[0]-p[0])*r.width,(a[1]-p[1])*r.height);if(d<best){best=d;hit=[k,j]}}
+ jc.setPointerCapture(e.pointerId)
+ if(hit){trail.push(structuredClone(points));const a=points[hit[0]][hit[1]];held={point:a,dx:a[0]-p[0],dy:a[1]-p[1]}}else held={x:e.clientX,y:e.clientY}
+ paintJoints()
 }
-sc.onpointermove=e=>{if(held){[held[0],held[1]]=place(e,sc);draft.dirty=true;paintCard()}}
-sc.onpointerup=sc.onpointercancel=()=>held=null
+jc.onpointermove=e=>{
+ if(!held)return
+ if(held.point){const r=jc.getBoundingClientRect(),clip=v=>Math.max(0,Math.min(1,v));held.point[0]=clip((e.clientX-r.left)/r.width+held.dx);held.point[1]=clip((e.clientY-r.top)/r.height+held.dy);paintJoints()}
+ else{zooms.joint.pan(e.clientX-held.x,e.clientY-held.y);held.x=e.clientX;held.y=e.clientY}
+}
+jc.onpointerup=jc.onpointercancel=()=>{held=null;paintJoints()}
+q('#jointUndo40').onclick=()=>{if(trail.length){points=trail.pop();paintJoints()}}
+q('#jointAuto40').onclick=()=>{trail.push(points);points=complete(autoArms());paintJoints()}
+q('#jointDone40').onclick=()=>{draft.arms=points;draft.lower=true;draft.dirty=true;jd.close();pose()}
 q('#form40').onsubmit=e=>e.preventDefault()
 let saving=false
 async function saveDraft(){
  if(saving)return null
  saving=true
  try{
-  if(joints){joints=false;q('#joint40').setAttribute('aria-pressed','false');pose()}
   const cm=+q('#cm40').value
   if(!(cm>=5&&cm<=180))throw Error('長さは5〜180cmで入力してください')
-  const {canvas,dirty,fresh,...g}=draft
+  const {canvas,dirty,fresh,paper,...g}=draft
   for(const k of ['name','brand','tag','memo'])g[k]=q('#'+k+'40').value.trim()
-  g.name||=NAME[g.kind]+' '+(garments.filter(x=>x.kind===g.kind).length+(fresh?1:0));g.cm=cm;g.updated=Date.now()
+  g.name||=autoName(g.kind,g.id);g.cm=cm;g.updated=Date.now()
   if(dirty||!g.cut)g.cut=await toBlob(canvas,'image/png')
-  g.shown=await toBlob(posed.canvas,'image/png');g.center=posed.center;g.half=posed.half;g.ratio=posed.canvas.height/canvas.height
+  g.shown=await toBlob(posed.canvas,'image/png');g.center=posed.center;g.half=posed.half;g.long=posed.long;g.ratio=posed.canvas.height/canvas.height
   await write('garments',[g]);navigator.storage?.persist?.()
-  draft={...g,canvas,fresh:false};await reload()
+  draft={...g,canvas,paper,fresh:false};await reload()
   q('#cardTitle40').textContent=g.name;q('#name40').value=g.name;q('#delete40').hidden=false
   return g
  }finally{saving=false}
 }
-q('#saveCard40').onclick=guard(async()=>{if(await saveDraft()){card.close();go(page==='fit'?'closet':page)}})
-q('#recut40').onclick=guard(async()=>{const keep={...draft};for(const k of ['name','brand','tag','memo','cm'])keep[k]=q('#'+k+'40').value;const {canvas,dirty,fresh,...rest}=keep;const photo=shrink(await readImage(draft.photo),1600);card.close();await startCut(photo,rest,draft.box)})
+q('#saveCard40').onclick=guard(async()=>{if(await saveDraft()){card.close();await finishQueue()}})
+const typed=()=>{const {canvas,dirty,fresh,paper,...rest}=draft;for(const k of ['name','brand','tag','memo','cm'])rest[k]=q('#'+k+'40').value;return rest}
+// 新しい服で戻ったときは、入力を残したまま切り抜きへ戻す
+q('#cardBack40').onclick=guard(async()=>{
+ if(!draft.fresh){card.close();return}
+ if(work.clear){if(!stopQueue())return;card.close();return}
+ work.garment=typed();if(draft.paper&&+work.garment.cm===draft.paper)work.garment.cm=SIZE[draft.kind];card.close();showCutter()
+})
+card.addEventListener('cancel',e=>{e.preventDefault();q('#cardBack40').click()})
+q('#recut40').onclick=guard(async()=>{const rest=typed();const photo=shrink(await readImage(draft.photo),1600);card.close();await startCut(photo,rest,draft.box,draft.strokes)})
 q('#back40').onclick=()=>q('#backFile40').click()
 q('#backFile40').onchange=guard(async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;draft.back=await toBlob(shrink(await readImage(f),1600),'image/jpeg',.88);refreshModel();toast('裏面の写真を追加しました')})
 q('#delete40').onclick=guard(async()=>{
@@ -11029,9 +11283,12 @@ async function thumb(){
 }
 async function attach(source){
  const g=await saveDraft();if(!g)return
- toast('モデルを読み込み中')
+ const done=busy('3Dモデルを読み込み中')
+ try{
+ await painted()
  const entry=await import37(g.kind,source,{item:g.name,brand:g.brand,tag:g.tag,memo:g.memo,photo:await thumb()})
  draft.modelId=entry.id;await saveDraft();refreshModel();toast('3Dモデルをつなぎました')
+ }finally{done()}
 }
 q('#pick40').onchange=guard(async e=>{
  const [t,id]=[e.target.value.slice(0,1),e.target.value.slice(2)];e.target.value=''
@@ -11063,8 +11320,12 @@ async function give(files,fallback=files){
 async function wear3D(list){
  const entries=list.map(pieceOf).filter(Boolean)
  if(!entries.length){toast('3Dモデルをつないだ服がありません');return}
- toast('3Dで着せています');go('fit');await new Promise(r=>setTimeout(r,60))
- if(!await dress37(entries))return
+ go('fit');let done=busy('3Dモデルを読み込み中')
+ try{
+  await painted()
+  if(!await dress37(entries,async(i,n)=>{done();done=busy('3Dモデルを読み込み中 '+(i+1)+' / '+n);await painted()}))return
+  done();done=busy('体に合わせて計算中');await settled37()
+ }finally{done()}
  const rest=list.filter(g=>UPPER.concat('bottom').includes(g.kind)&&!pieceOf(g))
  toast(rest.length?'3Dモデルなし：'+rest.map(g=>g.name).join('、'):'3Dで着せました')
 }
@@ -11098,8 +11359,10 @@ async function paintLook(){
   const open={};if(o>=0&&look.openOuter&&(t>=0||n>=0))open[o]=1;if(t>=0&&look.openTop&&n>=0&&!(look.tuck&&b>=0))open[t]=1
   for(const i in open)sg.drawImage(darken(pics[i]),...spot(+i))
   const show=pics.slice(),mid=i=>list[i].center??.5,half=i=>list[i].half||.5
-  if(n>=0&&t>=0)show[n]=hideUnder(show[n],spot(n),pics[t],spot(t),half(t),mid(t))
-  for(const i of [n,t])if(i>=0&&o>=0)show[i]=hideUnder(show[i],spot(i),pics[o],spot(o),half(o),mid(o))
+  // 袖が見えるのは、長袖の上に半袖を重ねたときだけ
+  const arms=(i,j)=>!!list[i].long&&list[j].long===false
+  if(n>=0&&t>=0)show[n]=hideUnder(show[n],spot(n),pics[t],spot(t),half(t),mid(t),arms(n,t))
+  for(const i of [n,t])if(i>=0&&o>=0)show[i]=hideUnder(show[i],spot(i),pics[o],spot(o),half(o),mid(o),arms(i,o))
   for(const i in open)show[i]=openFront(show[i],mid(+i),1)
   if(look.tuck&&b>=0){
    const m=alphaMask(pics[b],200),row=Math.floor(m.h*.02)+1;let a=m.w,z=0;for(let x=0;x<m.w;x++)if(m.mask[row*m.w+x]){a=Math.min(a,x);z=x}
@@ -11116,6 +11379,7 @@ async function paintLook(){
  if(selected&&look.mode==='wear'){const s=drawn.find(d=>d.kind===selected);if(s&&!stage.quiet){sg.strokeStyle='#20584a';sg.setLineDash([9,7]);sg.lineWidth=2;sg.strokeRect(s.x,s.y,s.w,s.h);sg.setLineDash([])}}
 }
 function showLook(){
+ tagBars()
  for(const k in look.items)if(!byId(look.items[k]))delete look.items[k]
  const list=worn();if(!look.items[selected])selected=null
  for(const b of all('[data-mode]'))b.setAttribute('aria-pressed',b.dataset.mode===look.mode)
@@ -11124,9 +11388,9 @@ function showLook(){
  q('#saveLook40').disabled=q('#share40').disabled=q('#clearLook40').disabled=!list.length
  q('#wear3d40').disabled=!list.some(pieceOf)
  const scroll=Object.fromEntries(all('.shelfRow40').map(e=>[e.dataset.kind,e.scrollLeft]))
- q('#shelf40').replaceChildren(...KINDS.filter(([k])=>garments.some(g=>g.kind===k)).map(([k,t])=>{
+ q('#shelf40').replaceChildren(...KINDS.filter(([k])=>garments.some(g=>g.kind===k&&(tagged(g)||look.items[k]===g.id))).map(([k,t])=>{
   const s=document.createElement('section'),h=document.createElement('h3'),row=document.createElement('div');h.textContent=t;row.className='shelfRow40';row.dataset.kind=k
-  for(const g of garments.filter(g=>g.kind===k)){
+  for(const g of garments.filter(g=>g.kind===k&&(tagged(g)||look.items[k]===g.id))){
    const b=document.createElement('button'),im=new Image();b.type='button';im.src=urlOf(g.id,g.shown);im.alt=g.name;b.title=g.name;b.append(im);b.setAttribute('aria-pressed',look.items[k]===g.id)
    b.onclick=()=>{if(look.items[k]===g.id)delete look.items[k];else look.items[k]=g.id;delete look.adjust[k];selected=null;changed()};row.append(b)
   }
@@ -11142,7 +11406,11 @@ function showLook(){
  showTune();guard(paintLook)()
 }
 function changed(){keepLook();showLook()}
-function showTune(){const on=selected&&look.mode==='wear';q('#tune40').hidden=!on;if(on)q('#tuneName40').textContent=byId(look.items[selected])?.name||''}
+function showTune(){const on=selected&&look.mode==='wear';q('#tune40').hidden=!on;if(!on)return;const g=byId(look.items[selected]),s=look.adjust[selected]?.s||1;q('#tuneName40').textContent=g.name+'　'+(g.cm*s).toFixed(1)+'cm';q('#keepSize40').hidden=Math.abs(s-1)<.001}
+q('#keepSize40').onclick=guard(async()=>{
+ const g=byId(look.items[selected]),a=look.adjust[selected],cm=Math.round(g.cm*a.s*10)/10
+ await write('garments',[{...g,cm,updated:Date.now()}]);a.s=1;await reload();changed();toast(g.name+' を '+cm+'cm で保存しました')
+})
 for(const b of all('[data-mode]'))b.onclick=()=>{look.mode=b.dataset.mode;selected=null;changed()}
 for(const b of all('[data-flag]'))b.onclick=()=>{look[b.dataset.flag]=!look[b.dataset.flag];changed()}
 for(const b of all('[data-tune]'))b.onclick=()=>{
@@ -11164,15 +11432,18 @@ stage.onpointermove=e=>{
  const a=look.adjust[selected]||={x:0,y:0,s:1},k=172/stage.height;a.x=(a.x||0)+(x-drag.x)*k;a.y=(a.y||0)+(y-drag.y)*k;drag={x,y,moved:true};guard(paintLook)()
 }
 stage.onpointerup=stage.onpointercancel=()=>{if(drag?.moved)keepLook();drag=null}
-async function snapshot(w,back){
- const s=selected;selected=null;await paintLook();const c=canvasOf(w,w*stage.height/stage.width),g=c.getContext('2d');g.fillStyle=back;g.fillRect(0,0,c.width,c.height);g.imageSmoothingQuality='high';g.drawImage(stage,0,0,c.width,c.height)
+async function snapshot(w,back,fit=false){
+ const s=selected;selected=null;await paintLook();let x=0,y=0,W=stage.width,H=stage.height
+ if(fit){const b=opaqueBox(stage),m=Math.round(Math.max(b.w,b.h)*.05);x=b.x-m;y=b.y-m;W=b.w+m*2;H=b.h+m*2}
+ const c=canvasOf(w,w*H/W),g=c.getContext('2d'),k=c.width/W;g.fillStyle=back;g.fillRect(0,0,c.width,c.height);g.imageSmoothingQuality='high';g.drawImage(stage,-x*k,-y*k,stage.width*k,stage.height*k)
  selected=s;guard(paintLook)();return toBlob(c,'image/jpeg',.9)
 }
 q('#saveLook40').onclick=guard(async()=>{
  await write('looks',[{id:uid(),created:Date.now(),name:worn().map(g=>g.name).join(' / '),look:structuredClone(look),thumb:await snapshot(320,'#eef0ee')}])
  await reload();showLook();toast('コーデを保存しました')
 })
-q('#share40').onclick=guard(async()=>give([new File([await snapshot(840,'#f1f2ef')],'Formroom-look.jpg',{type:'image/jpeg'})]))
+q('#share40').onclick=()=>q('#image40').showModal()
+for(const b of all('[data-image]'))b.onclick=guard(async()=>{const f=new File([await snapshot(1080,'#f1f2ef',b.dataset.image==='fit')],'Formroom-look.jpg',{type:'image/jpeg'});q('#image40').close();await give([f])})
 q('#clearLook40').onclick=()=>{look={...blank(),mode:look.mode};selected=null;changed()}
 q('#wear3d40').onclick=guard(()=>wear3D(worn()))
 
@@ -11201,6 +11472,7 @@ q('#restore40').onchange=guard(async e=>{
   if(first){if(r.format!=='formroom-backup'||r.version!==1)throw Error('Formroomのバックアップではありません');first=false;return}
   const v=r.value
   if(r.type==='garment'){
+   if(v.tags&&(!Array.isArray(v.tags)||v.tags.some(t=>typeof t!=='string')))throw Error('服のデータが壊れています')
    if(typeof v.id!=='string'||typeof v.name!=='string'||!NAME[v.kind]||!(v.cm>0))throw Error('服のデータが壊れています')
    if(!byId(v.id))newG.push({...v,photo:decodeBlob(v.photo),cut:decodeBlob(v.cut),shown:decodeBlob(v.shown),back:decodeBlob(v.back)})
   }else if(r.type==='look'){if(!v?.look?.items)throw Error('コーデのデータが壊れています');if(!looks.some(l=>l.id===v.id))newL.push({...v,thumb:decodeBlob(v.thumb)})}
@@ -11233,6 +11505,8 @@ if(document.querySelector('link[rel=manifest]')&&'serviceWorker'in navigator&&is
  let asked=false
  navigator.serviceWorker.register('sw.js').then(reg=>{
   const offer=()=>{if(reg.waiting&&navigator.serviceWorker.controller)toast('新しい版があります','更新',()=>{asked=true;reg.waiting.postMessage('update')})}
+  // ホーム画面版は開いたままになりやすいため、戻ってきたときにも更新を調べる
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})
   offer();reg.addEventListener('updatefound',()=>{const w=reg.installing;w?.addEventListener('statechange',()=>{if(w.state==='installed')offer()})})
  }).catch(console.warn)
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(asked)location.reload()})
