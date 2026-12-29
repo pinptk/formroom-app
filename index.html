@@ -19,7 +19,12 @@ section{max-height:96vh;overflow:auto}#preview{cursor:default;touch-action:auto}
 #lite27{font-size:13px;min-height:42px;padding:8px 12px;font-weight:600;white-space:nowrap}#lite27[aria-pressed=true]{background:#20584a;color:white}@media(max-width:620px){header small{display:none}header h1{font-size:24px}}.meter28 table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums;font-size:14px}.meter28 th:first-child{text-align:left}.meter28 td,.meter28 th{padding:8px 2px;border-bottom:1px solid #cfdbd4}.meter28 caption,.meter28 td small{font-size:11px;color:#516961}.meter28 td small{display:block}.meter28 i{display:inline-block;width:8px;height:8px;margin-right:5px;border-radius:50%}.meter28 .warn28{color:#9d4324;font-weight:bold}.meter28 small{display:block;margin:6px 0;line-height:1.6}.meter28 details{margin-top:12px}.marks28{display:flex;flex-wrap:wrap;gap:6px}.marks28 label{font-size:13px}.meter28 [hidden]{display:none}</style>
 <style>/* 写真クローゼットと下部タブ。#closet40 の中だけに効かせ、3D 画面の既存スタイルと分ける。 */
 main [hidden]{display:none!important}
-body{padding-bottom:calc(84px + env(safe-area-inset-bottom));padding-top:env(safe-area-inset-top)}
+/* iOS 26 以降は上端の内容にぼかしがかかる。上端に幅いっぱいの不透明な固定要素があると単色になるため帯を置き、
+   見出しはその下から始める。backdrop-filter や透過は使わないこと。 */
+:root{--top41:calc(env(safe-area-inset-top) + 8px)}
+@media(display-mode:standalone){:root{--top41:calc(env(safe-area-inset-top) + 18px)}}
+#top41{position:fixed;z-index:18;left:0;right:0;top:0;height:var(--top41);background:#f7f7f4}
+body{margin-top:0;padding-bottom:calc(84px + env(safe-area-inset-bottom));padding-top:var(--top41)}
 body[data-view40=closet]>:not(#closet40),body[data-view40=look]>:not(#closet40){display:none!important}
 #closet40{--ink:#17293a;--soft:#5b6b76;--line:#d9dfdf;--green:#20584a;--tile:#eceeec;font-size:15px}
 #closet40 [hidden]{display:none!important}
@@ -46,7 +51,7 @@ body[data-view40=closet]>:not(#closet40),body[data-view40=look]>:not(#closet40){
 .grid40 i{position:absolute;right:8px;top:8px;font:600 11px/1 system-ui;padding:5px 7px;border-radius:6px;background:#fff;color:var(--green)}
 .empty40{text-align:center;padding:22vh 0;color:var(--soft)}
 #closet40 .fab40{position:fixed;right:max(18px,calc(50vw - 600px));bottom:calc(82px + env(safe-area-inset-bottom));width:58px;height:58px;border-radius:50%;padding:0;display:grid;place-items:center;background:var(--green);color:#fff;border:0;box-shadow:0 4px 14px #17293a44}
-.tabs40{position:fixed;z-index:20;left:0;right:0;bottom:0;display:grid!important;grid-template-columns:repeat(3,1fr);background:#fffffff5;border-top:1px solid var(--line);padding:4px max(8px,calc(50vw - 260px)) calc(4px + env(safe-area-inset-bottom))}
+.tabs40{position:fixed;z-index:20;left:0;right:0;bottom:0;display:grid!important;grid-template-columns:repeat(3,1fr);background:#fff;border-top:1px solid var(--line);padding:4px max(8px,calc(50vw - 260px)) calc(4px + env(safe-area-inset-bottom))}
 #closet40 .tabs40 button{display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:none;padding:7px 4px;font-size:12px;color:var(--soft)}
 #closet40 .tabs40 button[aria-current=page]{color:var(--green);font-weight:700}
 .stageBox40{position:relative;background:var(--tile);border-radius:16px;overflow:hidden}
@@ -70,7 +75,7 @@ body[data-view40=closet]>:not(#closet40),body[data-view40=look]>:not(#closet40){
 #looks40 img{display:block;width:100%}
 #closet40 .x40{position:absolute;right:0;top:0;width:44px;padding:0;border:0;background:none;font-size:18px;color:var(--soft)}
 #closet40 dialog{color:var(--ink);border:0}
-.sheet40[open]{display:flex;flex-direction:column;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom);background:#f7f7f4;box-sizing:border-box}
+.sheet40[open]{display:flex;flex-direction:column;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:var(--top41) 14px env(safe-area-inset-bottom);background:#f7f7f4;box-sizing:border-box}
 .sheet40 .bar40{margin:4px 0!important;flex:none}
 .photo40{position:relative;flex:1;min-height:0;display:grid;place-items:center}
 #closet40 .photo40 canvas{width:auto;height:auto;max-width:100%;max-height:100%;touch-action:none;border-radius:6px;cursor:default;background:none}
@@ -135,8 +140,19 @@ body[data-view40=closet]>:not(#closet40),body[data-view40=look]>:not(#closet40){
 .which41 small{display:block;font-size:11px;color:var(--soft)}
 /* タッチ端末では、押した後のボタンが選択中に見えないようにする */
 @media(hover:none){main button:not([aria-pressed=true]):not(.primary):hover{background:#fff;color:#213e51}}
+
+/* 3D 試着の整理 */
+body>header{margin-top:4px}body>header h1{font:600 26px/1.2 system-ui;letter-spacing:0;margin-right:auto}
+#outfit41{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 4px}#outfit41 button{min-height:44px}
+.wear41 .tabs17 button{min-height:52px}.wear41 .sizing17{margin-top:12px}
+.save41{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}.save41 button{min-height:44px}
+.fine41>summary{font-weight:600;padding:14px 0 6px}.fine41 .card18{border:0;padding:0;background:none}
+#closet40 #shape41{width:100%;height:auto;max-height:260px;fill:none;stroke-width:3}
+#about41{display:block;color:var(--soft);overflow-wrap:anywhere}
+main .tabs{top:var(--top41)}
+#impact,#diag16,#report15,#autoPanel>p{display:none}
 </style>
-<header><h1>Formroom</h1><small>29　 /　 FITTING ROOM</small><button id="lite27" type="button" aria-pressed="false" title="表示解像度と布の計算量を抑えます">軽量モード OFF</button></header>
+<header><h1>3D試着</h1><button id="lite27" type="button" aria-pressed="false" title="表示解像度と布の計算量を抑えます">軽量モード OFF</button></header>
 <main><section><nav><label style="margin:0"><input type="checkbox" id="bodyMode">体型を確認</label><small>左右にドラッグで回転</small></nav>
 <div class="pose19" aria-label="ポーズ"><div><button id="a19" aria-pressed="true">Aポーズ</button><button id="relax19">自然立ち</button><button id="custom19">調整</button><button id="old19">旧版</button></div>
 <div id="customPanel19" hidden><label>腕の開き<input id="arm19" type="range" value="40" min="14" max="51"><output id="num19_arm"></output></label><label>肘の前曲げ<input id="bend19" type="range" value="0" min="0" max="40"><output id="num19_bend"></output></label><label>足首の間隔<input id="feet19" type="range" value="24" min="16" max="42"><output id="num19_feet"></output></label></div>
@@ -9270,7 +9286,7 @@ function arrange(){
  }
  sizeUI17();refreshCorrection();const stitched=slots3.top?.source.sewn
  const indicator=$('#draftWarning')
- indicator.textContent=stitched&&stitched.bodyKey!==JSON.stringify([model().body_cm,model().shape])?'体型が変わりました。現在の服は前回の着用形状です。型紙から再縫製してください。':''
+ indicator.textContent=stitched&&stitched.bodyKey!==JSON.stringify([model().body_cm,model().shape])?'体型が変わりました。型紙からもう一度3Dモデルを作ると、今の体型に合います。':''
  const active=slots3[layer.value]
  if(active?.dim)$('#bounds').textContent='外寸（袖を含む） 幅 '+active.dim.x.toFixed(1)+' × 高さ '+active.dim.y.toFixed(1)+' × 奥行き '+active.dim.z.toFixed(1)+' cm'
 }
@@ -9305,7 +9321,7 @@ function show18(){
  $('#pattern18').hidden=k==='bottom'||!!m.source.sewn
  $('#title18').textContent=r.item||'この1着'
  $('#who18').textContent='試着者　'+$('#person18').selectedOptions?.[0]?.textContent
- $('#write18').textContent=m.id18?'この1着を上書き保存':'この1着を保存'
+ $('#write18').textContent=m.id18?'調整を保存':'調整を保存'
  $('#copy18').hidden=!m.id18
  for(let key of keys18)$('#cut18_'+key).value=m.fit.cut18?.[key]||0
  $('#fabric18').value=m.fit.drape;$('#elastic18').value=m.fit.elastic18
@@ -9398,7 +9414,7 @@ async function piece37(entry){
  return m
 }
 // 重い処理の間の表示。closet.js が画面付きの実装に差し替える。
-let busy37=()=>()=>{},settled37=()=>Promise.resolve(),photo37=null
+let busy37=()=>()=>{},settled37=()=>Promise.resolve(),photo37=null,shot37=null
 // 選んだ服だけを着た状態にする。読み込みが揃うまで今の試着は変えない。
 async function dress37(entries,step=()=>{}){
  const ticket=++serial,made={}
@@ -9485,7 +9501,7 @@ function syncModel(){
  frontControls20()
  show18()
  let m=slots3[layer.value];$('#align').hidden=!m;$('#detach').disabled=!m;$('#openMesh').textContent=names17[layer.value]+(m?'を変更':'を選ぶ')
- note3.textContent=m?m.source.name+' ／ '+Math.round(m.triangles).toLocaleString()+' 三角形'+(!renderer?' ／ CPU簡易表示':'')+(m.fit.autoFit&&m.split20&&slots3.inner&&m.fit.open20?m.fit.open20===2?' ／ 胸から裾に向けて自然に垂らします。すき間は接触時の目安です。':' ／ 前身頃をインナーに合わせます。肩や脇には余裕を持たせます。':''):''
+ note3.textContent=''
  if(m)$('#ref19').value=m.source.pose19;if(!m)$('#alone').checked=false;sizeUI17()
  if(m)for(let [,id] of knobs){let el=$('#ext_'+id);el.value=m.fit[id];el.nextElementSibling.value=el.value}
 }
@@ -10121,18 +10137,20 @@ if(typeof window!=='undefined')window.addEventListener('DOMContentLoaded',()=>{
  const [sewing,models,rack,photos,scan,body,json]=ds
  const basic=old.filter(e=>!ds.includes(e))
  const make=(tag,cl,html='')=>{let e=document.createElement(tag);e.className=cl;e.innerHTML=html;return e}
- const tabs=make('nav','tabs'),pages=['試着','体型','基本服','型紙','保存'].map((txt,i)=>{
+ const tabs=make('nav','tabs'),pages=['試着','体型'].map((txt,i)=>{
  let page=make('div','page'),button=make('button','',txt)
  button.onclick=()=>activate(i)
  tabs.append(button);return page
  })
- function activate(i){pages.forEach((p,j)=>{p.hidden=i!==j;tabs.children[j].setAttribute('aria-pressed',i===j)})}
- panel.prepend(tabs);panel.append(...pages)
+ // 画面には出さないが、計算の初期値や以前のデータの読み込みで使う部品をまとめて置く
+ const stash=make('div','');stash.id='stash41';stash.hidden=true
+ function activate(i){if(!i&&$('#bodyMode').checked){$('#bodyMode').checked=false;draw()}pages.forEach((p,j)=>{p.hidden=i!==j;tabs.children[j].setAttribute('aria-pressed',i===j)})}
+ panel.prepend(tabs);panel.append(...pages,stash)
  const sample=make('div','sample','<span class="fabric"></span><div><strong>ネイビーチェック</strong><small>前面写真から再現 · 背面と寸法は推定</small></div><button id="wearNavy">着せる</button>')
  const pair=make('div','ai duo20','<strong>半袖の重ね着</strong><small>前後の写真から再現・寸法は推定</small><div class="looks20"><button id="tee20">ストライプT</button><button id="shirt20">配色シャツ</button><button id="pair20" class="primary">2着を重ねる</button></div><div style="display:flex;gap:6px;margin:8px 0"><button id="solo30">紺チェック長袖</button><button class="primary" id="pair30">長袖＋Tシャツ</button></div><small id="progress20" role="status"></small><div id="length31" hidden><b>袖丈</b><div class="looks20" style="grid-template-columns:1fr 1fr"><button id="raw31">延長なし</button><button id="plus31">延長あり（旧版）</button></div><small>服全体の倍率と手動の寸法補正はどちらにも反映されます。</small></div>')
- pages[0].append(pair,models,sample)
+ stash.append(pair,sample)
  const pants=make('div','ai pants','<h2>パンツ</h2><button id="slacks25" class="primary">感動パンツ W73 L76を着せる</button><small id="result25" role="status">UNIQLO・股下76cm・太ももは推定</small>')
- pants.append($('#leg'),$('#trousers').parentElement);pages[0].append(pants);$('#slacks25').onclick=wear25
+ pants.append($('#leg'),$('#trousers').parentElement);stash.append(pants);$('#slacks25').onclick=wear25
  const bio=make('div','ai bio','<h2>マイサイズ</h2><label>体重（記録用）<input type="number" id="kg14" min="1" max="400" value="52" step=".1">kg</label><p>男性・身長172 cm、体重52 kgを初期設定にしました。胸囲などは細身の仮の値です。体重を変えても体型は変わりません。</p>')
  bio.append(...[...$('#controls').children].slice(0,7))
  const store=make('button','primary','この体型を端末に記録')
@@ -10221,7 +10239,7 @@ if(typeof window!=='undefined')window.addEventListener('DOMContentLoaded',()=>{
 
 {
  const panel=make('details','ai','<summary>A4で平置き採寸</summary><p>無地のA4を服の横に置き、真上から撮影。紙と服は同じ平面に。写真は端末内で処理します。</p><input type="file" accept="image/*"><select aria-label="紙の向き"><option>A4 縦（上辺21cm）</option><option>A4 横（上辺29.7cm）</option></select><p role="status"></p><canvas hidden style="width:100%;height:auto;position:static;touch-action:manipulation;cursor:crosshair;padding:0;border:0"></canvas><button type="button">1点戻す</button> <button type="button">別の箇所</button> <button type="button">写真を消す</button><p>目安の直線距離です。結果は服の寸法欄に手入力してください。曲線や厚みには対応しません。</p>')
- pages[2].prepend(panel)
+ stash.prepend(panel)
  const pick=s=>panel.querySelector(s),file=pick('input'),sel=pick('select'),out=pick('[role=status]'),cv=pick('canvas'),gc=cv.getContext('2d')
  const [undo,more,clear]=panel.querySelectorAll('button')
  let img=null,points=[],seq=0
@@ -10268,8 +10286,18 @@ if(typeof window!=='undefined')window.addEventListener('DOMContentLoaded',()=>{
  undo.onclick=()=>{points.pop();paint()};more.onclick=()=>{points.splice(4);paint()};sel.onchange=paint;paint()
 }
 
- pages[2].append(studio,photos,json);pages[3].append(sewing);pages[4].append(rack)
- rack.open=sewing.open=models.open=body.open=true
+ stash.append(studio,photos,json,sewing,rack)
+ body.open=true
+ // 試着タブ：コーデ → 着ている服 → 大きさ → 細かい調整
+ const wearing=make('div','ai wear41','<div id="outfit41"></div>'),fine=make('details','fine41','<summary>細かい調整</summary>'),align=$('#align'),sizing=$('.sizing17')
+ const saveRow=make('div','save41');saveRow.append($('#write18'),$('#result18'))
+ pages[0].append(wearing);wearing.append($('.tabs17'),$('#openMesh').parentElement,$('#fronts41'),note3,align)
+ stash.append($('#tee17'),$('#copy18'),$('#scale24'),$('#hint24'),$('#guide'),$('#reference19'),$('#editor18').previousElementSibling)
+ for(const e of [...sizing.children])if(e.tagName==='SMALL'&&!e.id)e.remove()
+ align.append(fine);const card=$('#piece18');card.append($('#pattern18'));stash.append($('#editor18'))
+ fine.append($('.dims17'),$('#limit17'),$('#leg26'),$('.source19'),$('#autoPanel'),$('#adjust'),card,$('#alone').parentElement,$('#flipY').parentElement,$('#bounds'))
+ sizing.append(saveRow);align.replaceChildren(sizing,fine);models.remove()
+ stash.append($('#bodyMode').closest('nav'),$('#old19'),$('#brief19'),$('#lightMode').parentElement,$('#stats'),$('#simstate'))
  $('#plain14').onclick=()=>{replaceModel('inner',null);replaceModel('outer',null);layer.value='top';$('#bodyMode').checked=$('#alone').checked=false;$('#detach').click()}
  let advanced=make('details','advanced','<summary>倍率適用前の寸法・位置・角度</summary>')
  advanced.append(...[...$('#adjust').children].slice(2))
@@ -10281,9 +10309,8 @@ if(typeof window!=='undefined')window.addEventListener('DOMContentLoaded',()=>{
  $('#ease').onclick=()=>adjust('gap',3,0,25)
  let download=make('button','snapshot','画像を保存')
  $('section>canvas').nextElementSibling.append(download)
- download.onclick=()=>{try{if(lite27)screen27(false);drawNow37();const out=make('canvas','');out.width=900;out.height=1200;const g=out.getContext('2d');g.fillStyle='#eeefed';g.fillRect(0,0,900,1200);g.drawImage(c,0,0);const a=make('a','');a.download='Formroom-look.png';a.href=out.toDataURL();a.click()}finally{if(lite27){screen27(true);draw()}}}
+ shot37=()=>{try{if(lite27)screen27(false);drawNow37();const out=make('canvas','');out.width=900;out.height=1200;out.getContext('2d').drawImage(c,0,0);return out}finally{if(lite27){screen27(true);draw()}}}
  const show=make('span','badge')
- $('header').append(show)
  function summary14(){show.textContent=$('#height').value+' cm　/　'+$('#kg14').value+' kg';presets.hidden=$('#autoPanel').hidden||!active17()}
  for(let id of ['size','wide','deep'])$('#ext_'+id).step='.01'
  const before=draw
@@ -10862,6 +10889,7 @@ root.innerHTML=`
   <section id="model40"><h3>3Dモデル</h3><div id="linked40" class="tools40"></div>
    <div id="make40"><div class="tools40"><button type="button" id="shareAI40">写真と人体を共有</button><button type="button" id="copyAI40">AIへの依頼文をコピー</button></div>
    <div class="tools40"><button type="button" class="solid40" id="loadModel40">できたモデルを読み込む</button><select id="pick40" aria-label="登録済みのモデル"></select></div></div></section>
+  <section id="sheet41"><h3>型紙</h3><svg id="shape41" hidden></svg><small id="about41"></small><div class="tools40"><button type="button" id="addSheet41">型紙を追加</button><button type="button" class="solid40" id="sew41">型紙から3Dモデルを作る</button><button type="button" id="giveSheet41">書き出す</button><button type="button" id="dropSheet41">外す</button></div></section>
   <button type="button" class="danger40" id="delete40">この服を削除</button>
  </form></div>
 </dialog>
@@ -10874,8 +10902,8 @@ root.innerHTML=`
 <dialog class="small40 wide41" id="which40" aria-label="服を選ぶ"><h2 id="whichTitle40"></h2><div class="which41" id="whichList40"></div><div class="tools40" id="whichMore40"></div><button type="button" data-close>閉じる</button></dialog>
 <dialog class="small40" id="image40" aria-label="画像を保存"><h2>画像を保存</h2><button type="button" class="solid40" data-image="fit">服に合わせて切り取る</button><button type="button" data-image="full">余白も含めた全体</button><button type="button" data-close>閉じる</button></dialog>
 <dialog class="small40" id="backup40" aria-label="バックアップ"><h2>バックアップ</h2><p id="usage40"></p><button type="button" class="solid40" id="export40">書き出す</button><button type="button" id="import40">読み込む</button><button type="button" data-close>閉じる</button></dialog>
-<div id="toast40" role="status" hidden></div><div id="wait40" role="status" hidden><p><i></i><span></span></p></div>
-<input type="file" id="file40" accept="image/*,.heic,.heif,.hif" multiple hidden><input type="file" id="backFile40" accept="image/*,.heic,.heif,.hif" hidden><input type="file" id="relink40" accept="image/*,.heic,.heif,.hif" hidden><input type="file" id="glb40" accept=".glb,.obj,model/gltf-binary" hidden><input type="file" id="restore40" hidden>`
+<div id="top41" aria-hidden="true"></div><div id="toast40" role="status" hidden></div><div id="wait40" role="status" hidden><p><i></i><span></span></p></div>
+<input type="file" id="file40" accept="image/*,.heic,.heif,.hif" multiple hidden><input type="file" id="backFile40" accept="image/*,.heic,.heif,.hif" hidden><input type="file" id="sheetFile41" hidden><input type="file" id="relink40" accept="image/*,.heic,.heif,.hif" hidden><input type="file" id="glb40" accept=".glb,.obj,model/gltf-binary" hidden><input type="file" id="restore40" hidden>`
 document.body.append(root)
 const q=s=>root.querySelector(s),all=s=>[...root.querySelectorAll(s)]
 const uid=()=>crypto.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2)
@@ -10905,7 +10933,7 @@ const guard=fn=>async(...a)=>{try{return await fn(...a)}catch(e){console.warn(e)
 // ---- 保存。3D の formroom.wardrobe には触れず、写真は別のデータベースに置く ----
 // Safari は、読み出した Blob を同じ記録へ書き戻すと実体を失うことがある。Blob は保存せず、
 // 画像は ArrayBuffer にして files へ、服の情報は clothes へ分ける。garments / looks は旧形式。
-const FILES=['photo','cut','shown','back','backCut']
+const FILES=['photo','cut','shown','back','backCut','patternFile']
 let store,garments=[],looks=[],loaded=false
 const urls=new Map()
 const wait=r=>new Promise((ok,no)=>{r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})
@@ -10987,7 +11015,7 @@ function go(next){
  if(next==='look')showLook()
  window.scrollTo(0,0)
 }
-for(const b of all('[data-go]'))b.onclick=()=>{go(b.dataset.go);if(b.dataset.go==='fit')requestAnimationFrame(()=>first37?.())}
+for(const b of all('[data-go]'))b.onclick=()=>{go(b.dataset.go);if(b.dataset.go==='fit')requestAnimationFrame(()=>restoreFit())}
 for(const d of all('dialog')){
  d.addEventListener('click',e=>{if(e.target.closest('[data-close]')||(e.target===d&&d.className==='small40'))d.close()})
  d.addEventListener('close',()=>{for(const x of [toastBox,wait40])if(d.contains(x))front().append(x)})
@@ -11014,8 +11042,15 @@ async function setMany(list,t,on){
  await save(list.map(g=>[{...g,tags:on?[...new Set([...(g.tags||[]),t])]:(g.tags||[]).filter(x=>x!==t)}]))
  await reload();listCloset();manyTags()
 }
+// 服を消したら、その服だけが使っていた 3D モデルも消す
+async function dropModels(ids){
+ const kept=new Set(garments.filter(g=>!ids.includes(g.id)).map(g=>g.modelId)),gone=new Set(garments.filter(g=>ids.includes(g.id)&&g.modelId&&!kept.has(g.modelId)).map(g=>g.modelId))
+ if(!gone.size)return
+ await storeItems(closet.filter(p=>!gone.has(p.id)));for(const m of Object.values(slots3))if(gone.has(m.id18))delete m.id18
+}
 q('#dropMany40').onclick=guard(async()=>{
- if(!confirm(picking.size+'着を削除しますか？'))return
+ if(!confirm(picking.size+'着を、つないだ3Dモデルと一緒に削除しますか？'))return
+ await dropModels([...picking])
  for(const k in look.items)if(picking.has(look.items[k]))delete look.items[k]
  await save([],[...picking]);keepLook();await reload();pickMode(false)
 })
@@ -11332,14 +11367,14 @@ function openDraft(fresh){
  q('#cardTitle40').textContent=fresh?'新しい服'+(total>1?' '+(total-queue.length)+' / '+total:''):draft.name
  for(const k of ['name','brand','tag','memo','cm'])q('#'+k+'40').value=draft[k]??''
  q('#angle40').value=draft.angle;q('#delete40').hidden=fresh;draft.fresh=fresh;backView=null;side='front';for(const b of all('[data-side]'))b.setAttribute('aria-pressed',b.dataset.side==='front')
- cardTags();kinds();refreshModel();pose();showPaper();if(!card.open)card.showModal();q('.card40').scrollTop=0
+ cardTags();kinds();refreshModel();guard(showSheet)();pose();showPaper();if(!card.open)card.showModal();q('.card40').scrollTop=0
 }
 function kinds(){
  q('#kind40').innerHTML=KINDS.map(([k,t])=>`<button type="button" data-kind="${k}" aria-pressed="${k===draft.kind}">${t}</button>`).join('')
  for(const b of q('#kind40').children)b.onclick=()=>{
   if(+q('#cm40').value===SIZE[draft.kind])q('#cm40').value=SIZE[b.dataset.kind]
   if(draft.modelId&&b.dataset.kind!==draft.kind)draft.modelId=null
-  draft.kind=b.dataset.kind;kinds();refreshModel();pose();showPaper()
+  draft.kind=b.dataset.kind;kinds();refreshModel();guard(showSheet)();pose();showPaper()
  }
  fixName()
  q('#cmLabel40').textContent=UPPER.includes(draft.kind)?'着丈':draft.kind==='bottom'?'総丈':'縦の長さ'
@@ -11443,7 +11478,8 @@ q('#split40').onclick=guard(async()=>{
  await reload();card.close();go('closet');toast(n.name+' として分けました')
 })
 q('#delete40').onclick=guard(async()=>{
- if(!confirm(draft.name+' を削除しますか？'))return
+ if(!confirm(draft.name+(draft.modelId?' を、つないだ3Dモデルと一緒に':' を')+'削除しますか？'))return
+ await dropModels([draft.id])
  await save([],[draft.id]);for(const k in look.items)if(look.items[k]===draft.id)delete look.items[k]
  keepLook();await reload();card.close();go(page)
 })
@@ -11501,21 +11537,64 @@ async function give(files,fallback=files){
  if(pack)try{await navigator.share({files:pack})}catch(e){if(e.name!=='AbortError')throw e;return}
  for(const f of files)if(!pack?.includes(f)){const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),20000)}
 }
-async function wear3D(list){
- const entries=list.map(pieceOf).filter(Boolean)
+const pieceIn=(l,k)=>pieceOf(byId(l.look.items[k]))||closet.find(p=>p.slot==='piece'&&p.id===l.pieces?.[k])
+const BODY=['outer','top','inner','bottom']
+async function wear3D(list,l={look:{items:Object.fromEntries(list.map(g=>[g.kind,g.id]))}}){
+ const entries=BODY.map(k=>pieceIn(l,k)).filter(Boolean)
  if(!entries.length){toast('3Dモデルをつないだ服がありません');return}
- go('fit');let done=busy('3Dモデルを読み込み中')
+ restored=true;go('fit');let done=busy('3Dモデルを読み込み中')
  try{
   await painted()
   if(!await dress37(entries,async(i,n)=>{done();done=busy('3Dモデルを読み込み中 '+(i+1)+' / '+n);await painted()}))return
-  done();done=busy('体に合わせて計算中');await settled37()
+  // 3D で保存した開き方を優先し、2D のコーデは「開ける」を全開とみなす
+  for(const k of ['outer','top'])if(slots3[k]?.split20&&(l.open||'openTop'in l.look))slots3[k].fit.open20=l.open?l.open[k]||0:l.look[k==='top'?'openTop':'openOuter']&&(slots3.inner||k==='outer'&&slots3.top)?2:0
+  syncModel();done();done=busy('体に合わせて計算中');await settled37()
  }finally{done()}
  const rest=list.filter(g=>UPPER.concat('bottom').includes(g.kind)&&!pieceOf(g))
- toast(rest.length?'3Dモデルなし：'+rest.map(g=>g.name).join('、'):'3Dで着せました')
+ if(rest.length||list.length)toast(rest.length?'3Dモデルなし：'+rest.map(g=>g.name).join('、'):'3Dで着せました')
 }
+
+// ---- 型紙。どの形式も保存でき、対応する JSON（GarmentCode 系）は縫製して 3D モデルにできる ----
+const readSheet=async()=>{const b=draft.files?.patternFile||await fileOf(draft.id,'patternFile');return b?b.text():null}
+async function showSheet(){
+ const p=draft.pattern,id=draft.id,svg=q('#shape41');svg.toggleAttribute('hidden',true)
+ q('#addSheet41').textContent=p?'型紙を変更':'型紙を追加';q('#giveSheet41').hidden=q('#dropSheet41').hidden=!p;q('#sew41').hidden=true
+ q('#about41').textContent=p?p.name:'';if(!p)return
+ if(!/\.json$/i.test(p.name)){q('#about41').textContent=p.name+'（保存のみ）';return}
+ const text=await readSheet();if(draft?.id!==id||draft.pattern!==p)return
+ try{previewPattern(JSON.parse(text));const from=document.querySelector('#patterns');svg.setAttribute('viewBox',from.getAttribute('viewBox'));svg.innerHTML=from.innerHTML;svg.toggleAttribute('hidden',false);q('#sew41').hidden=!UPPER.includes(draft.kind)}
+ catch(e){q('#about41').textContent=p.name+'（保存のみ・'+(e instanceof SyntaxError?'JSONとして読めません':e.message)+'）'}
+}
+q('#addSheet41').onclick=()=>q('#sheetFile41').click()
+q('#sheetFile41').onchange=guard(async e=>{
+ const f=e.target.files[0];e.target.value='';if(!f)return
+ if(f.size>20*1024**2)throw Error('20MB以内の型紙を選んでください')
+ draft.files={...draft.files,patternFile:new Blob([await f.arrayBuffer()],{type:'application/octet-stream'})};draft.pattern={name:f.name}
+ if(await saveDraft()){await showSheet();toast('型紙を保存しました')}
+})
+q('#giveSheet41').onclick=guard(async()=>{const b=await fileOf(draft.id,'patternFile');if(b)await give([new File([b],draft.pattern.name,{type:'application/octet-stream'})])})
+q('#dropSheet41').onclick=guard(async()=>{
+ if(!confirm('型紙を外しますか？'))return
+ delete draft.pattern;if(draft.files)delete draft.files.patternFile;const id=draft.id
+ if(await saveDraft())await change(at=>at('files').delete(id+'/patternFile'));await showSheet()
+})
+q('#sew41').onclick=guard(async()=>{
+ if(draft.modelId&&!confirm('今の3Dモデルを、型紙から作ったものに替えますか？'))return
+ const done=busy('型紙から3Dモデルを作成中')
+ try{
+  await painted();previewPattern(JSON.parse(await readSheet()))
+  const src=getDraft(),body=model(),panels=readPattern(src);if(panels.mismatch>=12)throw Error('縫い合わせる辺の長さが12cm以上違います')
+  // 生地の色は切り抜きの平均色にする
+  const t=canvasOf(40,40),g=t.getContext('2d');g.drawImage(draft.canvas,0,0,40,40);const d=g.getImageData(0,0,40,40).data,s=[0,0,0,0];for(let i=0;i<d.length;i+=4)if(d[i+3]>200){for(let k=0;k<3;k++)s[k]+=d[i+k];s[3]++}
+  const color='#'+s.slice(0,3).map(v=>Math.round(v/(s[3]||1)).toString(16).padStart(2,'0')).join('')
+  const bytes=asGLB(sewPattern(panels,body),color)
+  await attach({name:draft.pattern.name.replace(/\.json$/i,'')+'.glb',format:'glb',encoded:base64file(bytes),sewn:{src,printed:false,color,bodyKey:JSON.stringify([body.body_cm,body.shape])}})
+ }finally{done()}
+})
 
 // 試着画面の「着ている服」。クローゼットから1着ずつ足す
 async function wearOne(entry){
+ restored=true
  let done=busy('3Dモデルを読み込み中')
  try{await painted();if(!await add37(entry))return;done();done=busy('体に合わせて計算中');await settled37()}finally{done()}
 }
@@ -11529,7 +11608,40 @@ pick37=kind=>{
   await openCard(g);q('#model40').scrollIntoView({block:'center'});toast('3Dモデルを読み込むと試着できます')
  },g=>g.piece||pieceOf(g)?'':'3Dモデルなし',[['写真から服を追加',()=>q('#file40').click()]])
 }
+// 最後に着ていた服を覚え、次に 3D 試着を開いたときに着せる
+let restored=false
+const wearing=()=>({pieces:Object.fromEntries(BODY.filter(k=>slots3[k]?.id18).map(k=>[k,slots3[k].id18])),open:Object.fromEntries(['outer','top'].filter(k=>slots3[k]?.split20).map(k=>[k,slots3[k].fit.open20||0]))})
+const restoreFit=guard(async()=>{
+ if(restored)return
+ restored=true;if(Object.keys(slots3).length)return
+ for(let i=0;i<100&&!(ready18&&loaded);i++)await new Promise(r=>setTimeout(r,50))
+ let l=null;try{const v=JSON.parse(localStorage.getItem('formroom.fit'));if(v?.pieces)l={look:{items:{}},pieces:v.pieces,open:v.open||{}}}catch{}
+ // 記録がない初回は、3D モデルのある新しい服を着せる
+ if(!l){const f=k=>garments.find(g=>g.kind===k&&pieceOf(g)),t=f('top')||f('outer')||f('inner'),b=f('bottom'),list=[t,b].filter(Boolean);if(list.length)l={look:{items:Object.fromEntries(list.map(g=>[g.kind,g.id]))}}}
+ if(l&&BODY.some(k=>pieceIn(l,k)))await wear3D([],l);else first37?.()
+})
+const shotOf=()=>{const c=shot37(),b=opaqueBox(c),m=Math.round(b.h*.04),o=canvasOf(b.w+m*2,b.h+m*2),g=o.getContext('2d');g.fillStyle='#eef0ee';g.fillRect(0,0,o.width,o.height);g.drawImage(c,m-b.x,m-b.y);return o}
+const saveFit=guard(async()=>{
+ const w=wearing(),kinds=Object.keys(w.pieces);if(!kinds.length)throw Error('服を着せてから保存してください')
+ const on=kinds.map(k=>[k,garments.find(g=>g.modelId===w.pieces[k])]).filter(x=>x[1]),items=Object.fromEntries(on.map(([k,g])=>[k,g.id]))
+ await saveLook({id:uid(),created:Date.now(),name:kinds.map(k=>on.find(x=>x[0]===k)?.[1].name||slots3[k].record18?.item||NAME[k]).join(' / '),look:{...blank(),items,openTop:!!w.open.top,openOuter:!!w.open.outer},...w,thumb:await pack(await toBlob(shrink(shotOf(),480),'image/jpeg',.9))})
+ await reload();worn37();toast('コーデを保存しました')
+})
+function openFit(){
+ const can=l=>BODY.filter(k=>pieceIn(l,k)).length,need=l=>BODY.filter(k=>l.look.items[k]||l.pieces?.[k]).length
+ const old=closet.filter(x=>x.slot!=='piece').map((x,i)=>({id:'old'+i,name:x.name,src:x.photos?.front||BLANK,old:x}))
+ choose('コーデを開く',[...looks.filter(can),...old],async l=>{
+  if(!l.old)return wear3D([],l)
+  restored=true;const done=busy('3Dモデルを読み込み中');try{await painted();await wear(l.old);await settled37()}finally{done()}
+ },l=>!l.old&&can(l)<need(l)?'一部3Dモデルなし':'')
+ if(!looks.some(can)&&!old.length)q('#whichList40').textContent='3Dモデルのある服のコーデがまだありません'
+}
+window.addEventListener('DOMContentLoaded',()=>{
+ const box=document.querySelector('#outfit41');box.append(...[['コーデを開く',openFit],['コーデを保存',saveFit]].map(([t,f])=>{const b=chip(t,false,f);b.removeAttribute('aria-pressed');return b}))
+ document.querySelector('.snapshot').onclick=guard(async()=>give([new File([await toBlob(shotOf(),'image/jpeg',.92)],'Formroom-look.jpg',{type:'image/jpeg'})]))
+})
 worn37=()=>{
+ if(restored&&loaded&&page==='fit')try{localStorage.setItem('formroom.fit',JSON.stringify(wearing()))}catch{}
  for(const k of [...UPPER,'bottom']){
   const m=slots3[k],b=document.querySelector('#pick17_'+k),g=m?.id18&&garments.find(x=>x.modelId===m.id18);let im=b.querySelector('img')
   if(g){document.querySelector('#name17_'+k).textContent=g.name;if(!im){im=new Image();im.alt='';b.prepend(im)}const u=urlOf(g.id,g.thumb);if(im.getAttribute('src')!==u)im.src=u}else im?.remove()
@@ -11613,7 +11725,7 @@ function showLook(){
  if(!garments.length){const b=document.createElement('button');b.type='button';b.className='solid40';b.textContent='服を撮る・選ぶ';b.onclick=()=>q('#file40').click();q('#shelf40').append(b)}
  q('#looks40').replaceChildren(...(looks.length?[Object.assign(document.createElement('h3'),{textContent:'保存したコーデ'})]:[]),...looks.map(l=>{
   const d=document.createElement('div'),b=document.createElement('button'),x=document.createElement('button'),im=new Image();b.type=x.type='button';im.src=urlOf(l.id,l.thumb);im.alt=l.name;b.append(im)
-  b.setAttribute('aria-label',l.name+' を表示');b.onclick=()=>{look={...blank(),...structuredClone(l.look)};selected=null;changed();window.scrollTo({top:0,behavior:'smooth'})}
+  b.setAttribute('aria-label',l.name+' を表示');b.onclick=()=>{if(!Object.values(l.look.items).some(byId)){guard(()=>wear3D([],l))();return}look={...blank(),...structuredClone(l.look)};selected=null;changed();window.scrollTo({top:0,behavior:'smooth'})}
   x.className='x40';x.textContent='×';x.setAttribute('aria-label',l.name+' を削除');x.onclick=guard(async()=>{if(!confirm('このコーデを削除しますか？'))return;await dropLook(l.id);await reload();showLook()})
   d.append(b,x);return d
  }))
@@ -11659,11 +11771,11 @@ q('#saveLook40').onclick=guard(async()=>{
 q('#share40').onclick=()=>q('#image40').showModal()
 for(const b of all('[data-image]'))b.onclick=guard(async()=>{const f=new File([await snapshot(1080,'#f1f2ef',b.dataset.image==='fit')],'Formroom-look.jpg',{type:'image/jpeg'});q('#image40').close();await give([f])})
 q('#clearLook40').onclick=()=>{look={...blank(),mode:look.mode};selected=null;changed()}
-q('#wear3d40').onclick=guard(()=>wear3D(worn()))
+q('#wear3d40').onclick=guard(()=>wear3D(worn(),{look}))
 
 // ---- バックアップ。1行1件の JSON なので、写真が増えても一度に展開しない ----
 const encode=async b=>b&&{type:b.type,data:base64file(new Uint8Array(await b.arrayBuffer()))}
-const decodeBlob=b=>{if(!b)return undefined;if(!/^image\/(jpeg|png|webp)$/.test(b.type))throw Error('対応していないバックアップです');return new Blob([Uint8Array.from(atob(b.data),c=>c.charCodeAt(0))],{type:b.type})}
+const decodeBlob=(b,any)=>{if(!b)return undefined;if(any)b={...b,type:'application/octet-stream'};else if(!/^image\/(jpeg|png|webp)$/.test(b.type))throw Error('対応していないバックアップです');return new Blob([Uint8Array.from(atob(b.data),c=>c.charCodeAt(0))],{type:b.type})}
 q('#menu40').onclick=guard(async()=>{
  q('#backup40').showModal();const e=await navigator.storage?.estimate?.();q('#usage40').textContent=garments.length+'着・コーデ'+looks.length+'件'+(e?'・'+Math.round(e.usage/1048576)+'MB':'')
 })
@@ -11688,7 +11800,7 @@ q('#restore40').onchange=guard(async e=>{
   if(r.type==='garment'){
    if(v.tags&&(!Array.isArray(v.tags)||v.tags.some(t=>typeof t!=='string')))throw Error('服のデータが壊れています')
    if(typeof v.id!=='string'||typeof v.name!=='string'||!NAME[v.kind]||!(v.cm>0))throw Error('服のデータが壊れています')
-   if(!byId(v.id)){const f={};for(const k of FILES){if(v[k])f[k]=decodeBlob(v[k]);delete v[k]}delete v.thumb;v.hasBack=!!f.back;if(!f.cut||!f.shown)throw Error('服のデータが壊れています');newG.push([v,f])}
+   if(!byId(v.id)){const f={};for(const k of FILES){if(v[k])f[k]=decodeBlob(v[k],k==='patternFile');delete v[k]}delete v.thumb;v.hasBack=!!f.back;if(!f.cut||!f.shown)throw Error('服のデータが壊れています');newG.push([v,f])}
   }else if(r.type==='look'){if(!v?.look?.items)throw Error('コーデのデータが壊れています');if(!looks.some(l=>l.id===v.id))newL.push({...v,thumb:decodeBlob(v.thumb)})}
   else if(r.type==='model'){
    if(v.slot==='piece'){const {id,version}=v;if(closet.some(p=>p.id===id))return;verify18(v);v.id=id;v.version=version;models.push(v)}
